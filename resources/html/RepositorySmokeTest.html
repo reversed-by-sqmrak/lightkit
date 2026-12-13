@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="legacy-ios-smoke-test" content="1">
+<meta name="legacy-ios-smoke-https-image-url" content="">
+<meta name="legacy-ios-smoke-https-post-url" content="">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https:; connect-src https:; frame-src data: https:; form-action https:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>LightKit WebKit smoke test</title>
+<style>
+html {
+    background: #e9eef3;
+    color: #17212b;
+    font: 13px/1.3 -apple-system, Helvetica, Arial, sans-serif;
+}
+body {
+    margin: 0;
+    padding: 8px;
+}
+h1 {
+    font-size: 18px;
+    margin: 0 0 5px;
+}
+p {
+    margin: 4px 0;
+}
+#summary {
+    border: 2px solid #a12622;
+    border-radius: 5px;
+    background: #f9d6d5;
+    font-weight: bold;
+    margin: 7px 0;
+    padding: 6px 8px;
+}
+#summary.pass {
+    border-color: #26713a;
+    background: #d9f2df;
+}
+#summary.pending {
+    border-color: #896b19;
+    background: #fff1bd;
+}
+#results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+#results li {
+    border-bottom: 1px solid #c3ccd4;
+    min-height: 23px;
+    padding: 3px 2px;
+}
+.feature {
+    display: inline-block;
+    font-weight: bold;
+    width: 104px;
+}
+.result {
+    color: #9b211e;
+}
+.pass .result {
+    color: #206c34;
+}
+.pending .result,
+.unattempted .result {
+    color: #7a5d0e;
+}
+#layout-probe {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    border: 2px solid #235789;
+    height: 24px;
+    margin-top: 6px;
+    padding: 2px 5px;
+    width: 140px;
+}
+#layout-probe span {
+    background: #f2c14e;
+    display: block;
+    text-align: center;
+    width: 42px;
+}
+#event-probe {
+    font-size: 13px;
+    margin: 7px 7px 0 0;
+    min-height: 30px;
+}
+#canvas-probe,
+#image-probe {
+    border: 1px solid #59636d;
+    height: 16px;
+    margin: 7px 5px 0 0;
+    vertical-align: middle;
+    width: 16px;
+}
+#text-probe {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    display: block;
+    font: inherit;
+    margin-top: 8px;
+    padding: 6px;
+    width: 100%;
+}
+#text-status {
+    color: #7a5d0e;
+}
+.diagnostic-section {
+    border: 1px solid #9eabb6;
+    border-radius: 5px;
+    background: #f7f9fb;
+    margin-top: 10px;
+    padding: 7px;
+}
+.diagnostic-section h2 {
+    font-size: 15px;
+    margin: 0 0 4px;
+}
+.diagnostic-note,
+.probe-status {
+    color: #56616c;
+    font-size: 12px;
+}
+.font-row {
+    background: #fff;
+    border-bottom: 1px solid #d5dce2;
+    min-height: 24px;
+    overflow: hidden;
+    padding: 2px 4px;
+    white-space: nowrap;
+}
+.font-system { font: 16px/1.3 -apple-system, Helvetica, Arial, sans-serif; }
+.font-helvetica { font: 16px/1.3 Helvetica, Arial, sans-serif; }
+.font-bold { font: bold 16px/1.3 Helvetica, Arial, sans-serif; }
+.font-oblique { font: oblique 16px/1.3 Helvetica, Arial, sans-serif; }
+.font-serif { font: 16px/1.3 "Times New Roman", Times, serif; }
+.font-mono { font: 15px/1.3 Courier, monospace; }
+.font-fallback { font: 16px/1.3 "LegacyMissingProbeFont", Helvetica, sans-serif; }
+#font-canvas {
+    background: #fff;
+    border: 1px solid #59636d;
+    display: block;
+    height: auto;
+    margin-top: 6px;
+    max-width: 100%;
+    width: 296px;
+}
+.probe-button {
+    font: inherit;
+    margin: 5px 4px 3px 0;
+    min-height: 32px;
+}
+.probe-input,
+#editable-probe {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    display: block;
+    font: inherit;
+    margin-top: 5px;
+    padding: 6px;
+    width: 100%;
+}
+#fixed-probe {
+    background: rgba(35, 87, 137, 0.92);
+    border: 1px solid #fff;
+    border-radius: 3px;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 4px;
+    position: fixed;
+    right: 3px;
+    top: 3px;
+    z-index: 1000;
+}
+#sticky-probe {
+    background: #f2c14e;
+    border: 1px solid #896b19;
+    padding: 5px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 3px;
+    z-index: 20;
+}
+.interaction-spacer {
+    border-left: 3px solid #9eabb6;
+    color: #56616c;
+    height: 220px;
+    margin: 5px 0 5px 8px;
+    padding-left: 7px;
+}
+#selectable-probe {
+    -webkit-user-select: text;
+    background: #fff;
+    border: 1px solid #9eabb6;
+    font: 15px/1.5 Georgia, serif;
+    padding: 8px;
+    user-select: text;
+}
+#touch-probe {
+    -webkit-user-select: none;
+    background: #dbeafa;
+    border: 2px solid #235789;
+    min-height: 72px;
+    padding: 12px 6px;
+    text-align: center;
+    user-select: none;
+}
+.scrolled-target-grid {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin: 7px 0;
+}
+.scrolled-target {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    display: inline-block;
+    font: bold 14px/1.2 -apple-system, Helvetica, Arial, sans-serif;
+    min-height: 44px;
+    padding: 11px 8px;
+    text-align: center;
+    width: 31%;
+}
+#overflow-hit-probe {
+    -webkit-overflow-scrolling: touch;
+    background: #e8edf2;
+    border: 1px solid #7b8995;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    padding: 7px;
+    white-space: nowrap;
+}
+.overflow-hit-card {
+    background: #fff;
+    border: 1px solid #a8b2bb;
+    display: inline-block;
+    height: 76px;
+    margin-right: 8px;
+    padding: 5px;
+    vertical-align: top;
+    width: 150px;
+}
+.overflow-hit-card .scrolled-target {
+    display: block;
+    margin-top: 8px;
+    width: 100%;
+}
+.manual-check {
+    background: #fff;
+    border-bottom: 1px solid #d5dce2;
+    display: block;
+    min-height: 28px;
+    padding: 4px;
+}
+#scroll-probe {
+    border: 2px solid #26713a;
+    background: #d9f2df;
+    margin-top: 180px;
+    padding: 8px;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<h1>Repository WebKit smoke test</h1>
+<p>Offline checks for the in-process WebCore and JavaScriptCore build.</p>
+<div id="summary">FAIL: JavaScript did not complete</div>
+<ul id="results">
+    <li id="result-html" data-feature="html"><span class="feature">HTML</span><span class="result">FAIL - not run</span></li>
+    <li id="result-css" data-feature="css"><span class="feature">CSS layout</span><span class="result">FAIL - not run</span></li>
+    <li id="result-javascript" data-feature="javascript"><span class="feature">JavaScript</span><span class="result">FAIL - not run</span></li>
+    <li id="result-events" data-feature="events"><span class="feature">DOM events</span><span class="result">FAIL - not run</span></li>
+    <li id="result-canvas" data-feature="canvas"><span class="feature">Canvas</span><span class="result">FAIL - not run</span></li>
+    <li id="result-image" data-feature="image"><span class="feature">PNG decode</span><span class="result">FAIL - not run</span></li>
+    <li id="result-storage" data-feature="storage"><span class="feature">localStorage</span><span class="result">FAIL - not run</span></li>
+    <li id="result-intl" data-feature="intl"><span class="feature">Intl / ICU</span><span class="result">FAIL - not run</span></li>
+    <li id="result-idna" data-feature="idna"><span class="feature">IDNA / Unicode URL</span><span class="result">FAIL - not run</span></li>
+    <li id="result-text-codecs" data-feature="text-codecs"><span class="feature">Web text codecs</span><span class="result">FAIL - not run</span></li>
+    <li id="result-font" data-feature="font"><span class="feature">Font raster</span><span class="result">FAIL - not run</span></li>
+    <li id="result-execution" data-feature="execution"><span class="feature">JS execution</span><span class="result">FAIL - not run</span></li>
+    <li id="result-native" class="unattempted" data-feature="native"><span class="feature">UIKit manual</span><span class="result">MANUAL - not recorded</span></li>
+    <li id="result-https" class="unattempted" data-feature="https"><span class="feature">HTTPS opt-in</span><span class="result">OPT-IN - no request made</span></li>
+    <li id="result-post" class="unattempted" data-feature="post"><span class="feature">HTTPS POST opt-in</span><span class="result">OPT-IN - no request made</span></li>
+</ul>
+<div id="html-probe"><strong data-marker="parsed">HTML probe</strong></div>
+<div id="layout-probe"><span>A</span><span>B</span></div>
+<button id="event-probe" type="button">Tap to retest DOM event</button>
+<canvas id="canvas-probe" width="16" height="16"></canvas>
+<img id="image-probe" alt="decoded PNG probe" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=">
+
+<div class="diagnostic-section" id="font-section">
+    <h2>Font cascade and raster matrix</h2>
+    <p class="diagnostic-note">Persistent glyph samples plus repeated per-glyph canvas hashes. A PASS requires distinct stable ASCII shapes in every style and rejects repeated tofu boxes; fallback coverage and visual correctness still need inspection.</p>
+    <div class="font-row font-system">System: Hamburgefontsiv 0123456789</div>
+    <div class="font-row font-helvetica">Helvetica: AV fi ffi café Ångström</div>
+    <div class="font-row font-bold">Helvetica bold: WMWM 13579 glyph weight</div>
+    <div class="font-row font-oblique">Helvetica oblique: pqgy italic slope</div>
+    <div class="font-row font-serif">Times cascade: Serif Qj &amp; punctuation !?</div>
+    <div class="font-row font-mono">Courier: iIl1 O0 [] {} &lt;&gt;</div>
+    <div class="font-row font-fallback">Missing-font fallback: Ω Ж 中 • replacement</div>
+    <canvas id="font-canvas" width="296" height="154"></canvas>
+    <p id="font-status" class="probe-status">Font raster has not run.</p>
+</div>
+
+<div class="diagnostic-section" id="execution-section">
+    <h2>Deterministic JavaScript execution loop</h2>
+    <p class="diagnostic-note"><strong>Execution-only:</strong> the checksum proves that the loop completed correctly. It is not proof that JIT compilation occurred.</p>
+    <p id="execution-status" class="probe-status">Execution loop has not run.</p>
+</div>
+
+<label for="text-probe"><strong>Keyboard probe</strong></label>
+<input id="text-probe" type="text" placeholder="Tap here and type" autocapitalize="off" autocorrect="off">
+<p id="text-status">Waiting for text input.</p>
+
+<div id="fixed-probe">FIXED <span id="fixed-scroll-value">0</span></div>
+<div class="diagnostic-section" id="native-interaction-section">
+    <h2>Long native UIKit interaction run</h2>
+    <p class="diagnostic-note">Exercise native scrolling and elasticity, fixed/sticky positioning, caret/editing, selection handles, single-touch delivery, and pinch-to-zoom. Check an item only after observing it on device.</p>
+    <div id="sticky-probe">STICKY marker: this should remain near the viewport top while this section scrolls.</div>
+    <div class="interaction-spacer">Scroll downward, overscroll both ends, release into bounce/deceleration, and watch the FIXED and STICKY markers.</div>
+
+    <label for="editable-probe"><strong>Editable caret probe</strong></label>
+    <textarea id="editable-probe" rows="3" placeholder="Type, move the caret, delete, and dismiss/reopen the keyboard" autocapitalize="off" autocorrect="off"></textarea>
+    <p id="editable-status" class="probe-status">No editable input event yet.</p>
+
+    <p><strong>Selectable text probe</strong></p>
+    <div id="selectable-probe">Long-press this persistent sentence, expand and contract the selection with both handles, copy it, then scroll while the selection remains visible. Glyph sample: AV fi ffi Å Ω Ж 中.</div>
+
+    <p><strong>Touch and pinch probe</strong></p>
+    <div id="touch-probe">Tap, drag, and use two fingers here without entering sensitive text.</div>
+    <p id="touch-status" class="probe-status">No touch event observed.</p>
+    <p id="pinch-status" class="probe-status">No two-touch distance observed. Also verify native page pinch-to-zoom visually.</p>
+
+    <div class="interaction-spacer">Continue scrolling through this spacer to exercise scoped painting, fixed/sticky updates, deceleration, and selection chrome away from the initial viewport.</div>
+    <p><strong>Post-scroll hit-target probe</strong></p>
+    <p class="diagnostic-note">After a vertical fling has fully stopped, tap A, B, and C. Repeat immediately after stopping deceleration. Then horizontally scroll the carousel to the last card and tap D.</p>
+    <div class="scrolled-target-grid">
+        <button class="scrolled-target" type="button" data-tap-target="A">A</button>
+        <button class="scrolled-target" type="button" data-tap-target="B">B</button>
+        <button class="scrolled-target" type="button" data-tap-target="C">C</button>
+    </div>
+    <div id="overflow-hit-probe">
+        <div class="overflow-hit-card">Overflow card 1</div>
+        <div class="overflow-hit-card">Overflow card 2</div>
+        <div class="overflow-hit-card">Overflow card 3</div>
+        <div class="overflow-hit-card">Last card<button class="scrolled-target" type="button" data-tap-target="D">Tap D</button></div>
+    </div>
+    <p id="scrolled-target-status" class="probe-status">No post-scroll target click observed.</p>
+    <label class="manual-check"><input id="manual-scroll" type="checkbox"> Scroll, elasticity, deceleration, FIXED, and STICKY observed</label>
+    <label class="manual-check"><input id="manual-edit" type="checkbox"> Editable input, caret, keyboard, and delete observed</label>
+    <label class="manual-check"><input id="manual-select" type="checkbox"> Selection, menu, and both handles observed</label>
+    <label class="manual-check"><input id="manual-touch" type="checkbox"> Single-touch/tap behavior observed</label>
+    <label class="manual-check"><input id="manual-scrolled-targets" type="checkbox"> A/B/C and overflow target D remained tappable after scrolling</label>
+    <label class="manual-check"><input id="manual-pinch" type="checkbox"> Native pinch-to-zoom behavior observed</label>
+    <button id="record-native-result" class="probe-button" type="button">Record checked manual status</button>
+</div>
+
+<div class="diagnostic-section" id="https-section">
+    <h2>Opt-in HTTPS resource request</h2>
+    <p class="diagnostic-note"><strong>End-to-end transport only:</strong> this test makes no request until the button is tapped. Each Run adds a unique query parameter to force a resource transfer. A result is not standalone proof of certificate-chain correctness, a particular cipher, or JIT operation. The URL and response body are not copied into results or diagnostic logs.</p>
+    <label for="https-url">HTTPS image resource URL</label>
+    <input id="https-url" class="probe-input" type="url" placeholder="Enter an HTTPS image URL" autocapitalize="off" autocorrect="off">
+    <button id="https-run" class="probe-button" type="button">Run opt-in HTTPS resource test</button>
+    <p id="https-status" class="probe-status">No network request has been made.</p>
+</div>
+
+<div class="diagnostic-section" id="https-post-section">
+    <h2>Opt-in HTTPS form POST</h2>
+    <p class="diagnostic-note"><strong>Request-body transport only:</strong> this test makes no request until the button is tapped. It submits only a generated nonce into a hidden frame. A completed frame load must be paired with repository TLS diagnostics showing POST, a successful status, and certificate verification. The URL and response body are not copied into results or diagnostic logs.</p>
+    <label for="https-post-url">HTTPS form endpoint URL</label>
+    <input id="https-post-url" class="probe-input" type="url" placeholder="Enter an HTTPS POST endpoint" autocapitalize="off" autocorrect="off">
+    <button id="https-post-run" class="probe-button" type="button">Run opt-in HTTPS POST test</button>
+    <p id="https-post-status" class="probe-status">No POST request has been made.</p>
+    <div id="https-post-frame-host"></div>
+</div>
+
+<div id="scroll-probe" data-interaction="scroll">Bottom reached: one-finger scrolling works.</div>
+<script>
+(function () {
+    "use strict";
+
+    var featureNames = ["html", "css", "javascript", "events", "canvas", "image", "storage", "intl", "idna", "text-codecs", "font", "execution"];
+    var optionalFeatureNames = ["native", "https", "post"];
+    var states = {};
+    var summary = document.getElementById("summary");
+    states.native = "unattempted";
+    states.https = "unattempted";
+    states.post = "unattempted";
+    var initialFeatureIndex;
+    for (initialFeatureIndex = 0; initialFeatureIndex < featureNames.length; ++initialFeatureIndex)
+        states[featureNames[initialFeatureIndex]] = "pending";
+
+    function updateSummary() {
+        var failed = 0;
+        var pending = 0;
+        var optionalPassed = 0;
+        var optionalAttempted = 0;
+        var index;
+        for (index = 0; index < featureNames.length; ++index) {
+            if (states[featureNames[index]] === "pending")
+                ++pending;
+            else if (states[featureNames[index]] !== "pass")
+                ++failed;
+        }
+        for (index = 0; index < optionalFeatureNames.length; ++index) {
+            if (states[optionalFeatureNames[index]] === "pending") {
+                ++pending;
+                ++optionalAttempted;
+            } else if (states[optionalFeatureNames[index]] === "pass") {
+                ++optionalPassed;
+                ++optionalAttempted;
+            } else if (states[optionalFeatureNames[index]] === "fail") {
+                ++failed;
+                ++optionalAttempted;
+            }
+        }
+        if (pending) {
+            summary.className = "pending";
+            summary.textContent = "PENDING: " + pending + " asynchronous check" + (pending === 1 ? "" : "s");
+            return;
+        }
+        if (failed) {
+            summary.className = "fail";
+            summary.textContent = "FAIL: " + failed + " of " + (featureNames.length + optionalAttempted) + " attempted checks failed";
+            document.title = "FAIL - LightKit WebKit";
+            return;
+        }
+        summary.className = "pass";
+        summary.textContent = "PASS: all " + featureNames.length + " offline checks; " + optionalPassed + " of " + optionalFeatureNames.length + " optional checks passed" + (optionalAttempted ? "" : " (not run)");
+        document.title = "PASS - LightKit WebKit";
+    }
+
+    function setResult(name, passed, detail) {
+        var row = document.getElementById("result-" + name);
+        states[name] = passed ? "pass" : "fail";
+        row.className = passed ? "pass" : "fail";
+        row.getElementsByClassName("result")[0].textContent = (passed ? "PASS - " : "FAIL - ") + detail;
+        updateSummary();
+    }
+
+    function setPending(name, detail) {
+        var row = document.getElementById("result-" + name);
+        states[name] = "pending";
+        row.className = "pending";
+        row.getElementsByClassName("result")[0].textContent = "PENDING - " + detail;
+        updateSummary();
+    }
+
+    function run(name, callback) {
+        try {
+            callback();
+        } catch (exception) {
+            setResult(name, false, exception.name || String(exception));
+        }
+    }
+
+    window.onerror = function (message) {
+        setResult("javascript", false, String(message));
+    };
+
+    run("javascript", function () {
+        var values = [1, 2, 3, 4];
+        var total = 0;
+        var index;
+        for (index = 0; index < values.length; ++index)
+            total += values[index];
+        setResult("javascript", total === 10, "script and array arithmetic");
+    });
+
+    run("execution", function () {
+        var checksum = 0x13579bdf;
+        var expectedChecksum = 3672837347;
+        var iterations = 250000;
+        var started = new Date().getTime();
+        var index;
+        for (index = 0; index < iterations; ++index) {
+            checksum = (checksum + ((index * 17) ^ (index >>> 3))) >>> 0;
+            checksum = ((checksum << 7) | (checksum >>> 25)) >>> 0;
+            checksum = (checksum ^ ((index * 2654435761) >>> 0)) >>> 0;
+        }
+        var elapsed = new Date().getTime() - started;
+        var passed = checksum === expectedChecksum;
+        document.getElementById("execution-status").textContent = iterations + " iterations; checksum 0x" + checksum.toString(16) + "; " + elapsed + " ms. Execution-only, not proof of JIT.";
+        setResult("execution", passed, "checksum 0x" + checksum.toString(16) + "; execution-only, not JIT proof");
+    });
+
+    run("html", function () {
+        var probe = document.querySelector("#html-probe strong[data-marker='parsed']");
+        setResult("html", !!probe && probe.nodeName === "STRONG", "parsed semantic element");
+    });
+
+    run("css", function () {
+        var probe = document.getElementById("layout-probe");
+        var children = probe.getElementsByTagName("span");
+        var computed = window.getComputedStyle(probe, null);
+        var flexDisplay = computed.display === "flex" || computed.display === "-webkit-flex";
+        var separated = children.length === 2 && children[1].offsetLeft - children[0].offsetLeft > 45;
+        setResult("css", flexDisplay && probe.offsetWidth === 140 && separated, "flex layout measured at 140px");
+    });
+
+    run("events", function () {
+        var button = document.getElementById("event-probe");
+        var eventCount = 0;
+        button.addEventListener("click", function () {
+            ++eventCount;
+            setResult("events", true, eventCount + " click event" + (eventCount === 1 ? "" : "s"));
+        }, false);
+        var event = document.createEvent("MouseEvents");
+        event.initMouseEvent("click", true, true, window, 1, 0, 0, 0, 0, false, false, false, false, 0, null);
+        button.dispatchEvent(event);
+        if (!eventCount)
+            setResult("events", false, "listener did not run");
+    });
+
+    var textProbe = document.getElementById("text-probe");
+    var textStatus = document.getElementById("text-status");
+    textProbe.addEventListener("input", function () {
+        textStatus.textContent = textProbe.value ? "Input event: " + textProbe.value.length + " character(s); content not echoed" : "Input event: field is empty";
+    }, false);
+
+    run("canvas", function () {
+        var canvas = document.getElementById("canvas-probe");
+        var context = canvas.getContext("2d");
+        context.fillStyle = "rgb(18, 52, 86)";
+        context.fillRect(0, 0, 16, 16);
+        var pixel = context.getImageData(1, 1, 1, 1).data;
+        setResult("canvas", pixel[0] === 18 && pixel[1] === 52 && pixel[2] === 86 && pixel[3] === 255, "2D pixel round trip");
+    });
+
+    run("font", function () {
+        var canvas = document.getElementById("font-canvas");
+        var context = canvas.getContext("2d");
+        var ASCIIStyles = [
+            ["normal", "16px Helvetica, Arial, sans-serif"],
+            ["bold", "bold 16px Helvetica, Arial, sans-serif"],
+            ["oblique", "oblique 16px Helvetica, Arial, sans-serif"],
+            ["serif", "16px \"Times New Roman\", Times, serif"],
+            ["mono", "15px Courier, monospace"]
+        ];
+        var ASCIIGlyphs = ["A", "B", "g", "m", "2", "?"];
+        var fallbackGlyphs = ["Ω", "Ж", "中"];
+        var cellWidth = 46;
+        var cellHeight = 25;
+
+        function pixelHash(pixels, startX, startY, width, height) {
+            var hash = 2166136261;
+            var nonBackground = 0;
+            var x;
+            var y;
+            for (y = startY; y < startY + height; ++y) {
+                for (x = startX; x < startX + width; ++x) {
+                    var index = (y * canvas.width + x) * 4;
+                    if (pixels[index] < 250 || pixels[index + 1] < 250 || pixels[index + 2] < 250)
+                        ++nonBackground;
+                    hash ^= pixels[index] | (pixels[index + 1] << 8) | (pixels[index + 2] << 16) | (pixels[index + 3] << 24);
+                    hash = (hash + (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24)) >>> 0;
+                }
+            }
+            return { hash: hash, pixels: nonBackground };
+        }
+
+        function uniqueHashCount(cells) {
+            var unique = [];
+            var cellIndex;
+            for (cellIndex = 0; cellIndex < cells.length; ++cellIndex) {
+                var found = false;
+                var uniqueIndex;
+                for (uniqueIndex = 0; uniqueIndex < unique.length; ++uniqueIndex) {
+                    if (unique[uniqueIndex] === cells[cellIndex].hash) {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found)
+                    unique.push(cells[cellIndex].hash);
+            }
+            return unique.length;
+        }
+
+        function renderMatrix() {
+            context.fillStyle = "rgb(255, 255, 255)";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.fillStyle = "rgb(0, 0, 0)";
+            context.textBaseline = "top";
+            var row;
+            var column;
+            for (row = 0; row < ASCIIStyles.length; ++row) {
+                context.font = ASCIIStyles[row][1];
+                for (column = 0; column < ASCIIGlyphs.length; ++column)
+                    context.fillText(ASCIIGlyphs[column], 4 + column * cellWidth, 2 + row * cellHeight);
+            }
+            context.font = "16px LegacyMissingProbeFont, Helvetica, sans-serif";
+            for (column = 0; column < fallbackGlyphs.length; ++column)
+                context.fillText(fallbackGlyphs[column], 4 + column * cellWidth, 2 + ASCIIStyles.length * cellHeight);
+
+            var pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+            var styleResults = [];
+            for (row = 0; row < ASCIIStyles.length; ++row) {
+                var styleCells = [];
+                for (column = 0; column < ASCIIGlyphs.length; ++column)
+                    styleCells.push(pixelHash(pixels, column * cellWidth, row * cellHeight, cellWidth, cellHeight));
+                styleResults.push({ name: ASCIIStyles[row][0], cells: styleCells, unique: uniqueHashCount(styleCells) });
+            }
+
+            var fallbackCells = [];
+            var renderedFallbackCells = [];
+            for (column = 0; column < fallbackGlyphs.length; ++column)
+                fallbackCells.push(pixelHash(pixels, column * cellWidth, ASCIIStyles.length * cellHeight, cellWidth, cellHeight));
+            for (column = 0; column < fallbackCells.length; ++column) {
+                if (fallbackCells[column].pixels)
+                    renderedFallbackCells.push(fallbackCells[column]);
+            }
+            return { styles: styleResults, fallback: fallbackCells, fallbackUnique: uniqueHashCount(renderedFallbackCells) };
+        }
+
+        function cellsAreStable(firstCells, secondCells) {
+            if (firstCells.length !== secondCells.length)
+                return false;
+            var index;
+            for (index = 0; index < firstCells.length; ++index) {
+                if (firstCells[index].hash !== secondCells[index].hash || firstCells[index].pixels !== secondCells[index].pixels)
+                    return false;
+            }
+            return true;
+        }
+
+        var first = renderMatrix();
+        var second = renderMatrix();
+        var stylesPassed = true;
+        var stable = true;
+        var styleDetails = [];
+        var styleIndex;
+        for (styleIndex = 0; styleIndex < first.styles.length; ++styleIndex) {
+            var nonBlankASCII = 0;
+            var cellIndex;
+            for (cellIndex = 0; cellIndex < first.styles[styleIndex].cells.length; ++cellIndex) {
+                if (first.styles[styleIndex].cells[cellIndex].pixels)
+                    ++nonBlankASCII;
+            }
+            if (first.styles[styleIndex].unique < 4 || nonBlankASCII !== ASCIIGlyphs.length)
+                stylesPassed = false;
+            if (!cellsAreStable(first.styles[styleIndex].cells, second.styles[styleIndex].cells))
+                stable = false;
+            styleDetails.push(first.styles[styleIndex].name + " " + first.styles[styleIndex].unique + "/" + ASCIIGlyphs.length);
+        }
+
+        var fallbackNonBlank = 0;
+        var fallbackIndex;
+        for (fallbackIndex = 0; fallbackIndex < first.fallback.length; ++fallbackIndex) {
+            if (first.fallback[fallbackIndex].pixels)
+                ++fallbackNonBlank;
+        }
+        if (!cellsAreStable(first.fallback, second.fallback))
+            stable = false;
+        var fallbackUsable = fallbackNonBlank >= 2 && first.fallbackUnique >= 2;
+        var passed = stylesPassed && fallbackUsable && stable;
+        var detail = "unique ASCII shapes: " + styleDetails.join(", ") + "; fallback Ω/Ж/中 " + first.fallbackUnique + "/3 unique, " + fallbackNonBlank + "/3 nonblank";
+        document.getElementById("font-status").textContent = detail + "; repeated raster " + (stable ? "stable" : "unstable") + ". One fallback glyph may be unsupported; visual review still required.";
+        setResult("font", passed, detail);
+    });
+
+    run("storage", function () {
+        var key = "org.webkit.LightKit.smokeLoadCount";
+        var previous = parseInt(localStorage.getItem(key) || "0", 10);
+        if (!isFinite(previous))
+            previous = 0;
+        localStorage.setItem(key, String(previous + 1));
+        var stored = parseInt(localStorage.getItem(key), 10);
+        setResult("storage", stored === previous + 1, "round trip; load " + stored);
+    });
+
+    run("intl", function () {
+        if (!window.Intl)
+            throw new Error("Intl unavailable");
+
+        var numberFormat = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+        var dateFormat = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" });
+        var collator = new Intl.Collator("de-DE");
+        var pluralRules = new Intl.PluralRules("ar-EG");
+        var number = numberFormat.format(1234.5);
+        var date = dateFormat.format(new Date(Date.UTC(2020, 0, 2, 12, 0, 0)));
+        var numberLocale = numberFormat.resolvedOptions().locale.toLowerCase();
+        var dateOptions = dateFormat.resolvedOptions();
+        var collatorLocale = collator.resolvedOptions().locale.toLowerCase();
+        var pluralLocale = pluralRules.resolvedOptions().locale.toLowerCase();
+        var passed = number.length > 4
+            && date.length > 4
+            && numberLocale.indexOf("fr") === 0
+            && dateOptions.locale.toLowerCase().indexOf("ja") === 0
+            && dateOptions.timeZone === "Asia/Tokyo"
+            && collatorLocale.indexOf("de") === 0
+            && collator.compare("a", "b") < 0
+            && pluralLocale.indexOf("ar") === 0
+            && pluralRules.select(2).length > 0;
+        setResult("intl", passed, "fr currency, ja date/time zone, de collation, ar plurals");
+    });
+
+    run("idna", function () {
+        var anchor = document.createElement("a");
+        anchor.href = "http:" + "//b\u00fccher.example/path";
+        setResult("idna", anchor.hostname === "xn--bcher-kva.example", "Unicode host converted to ASCII");
+    });
+
+    run("text-codecs", function () {
+        if (typeof window.TextDecoder !== "function" || typeof window.Uint8Array !== "function")
+            throw new Error("TextDecoder unavailable");
+
+        var singleByteCodecs = [
+            "iso-8859-2", "iso-8859-4", "iso-8859-5", "iso-8859-10",
+            "iso-8859-13", "iso-8859-14", "iso-8859-15", "koi8-r",
+            "macintosh", "windows-1250", "windows-1251", "windows-1254",
+            "windows-1256", "windows-1258", "x-mac-cyrillic"
+        ];
+        var failures = [];
+        var index;
+        for (index = 0; index < singleByteCodecs.length; ++index) {
+            try {
+                if (new TextDecoder(singleByteCodecs[index], { fatal: true }).decode(new Uint8Array([65])) !== "A")
+                    failures.push(singleByteCodecs[index]);
+            } catch (exception) {
+                failures.push(singleByteCodecs[index]);
+            }
+        }
+
+        var multibyteCodecs = [
+            ["euc-jp", [0xa4, 0xa2], "\u3042"],
+            ["big5", [0xa4, 0x40], "\u4e00"],
+            ["euc-kr", [0xb0, 0xa1], "\uac00"],
+            ["gb18030", [0xd6, 0xd0], "\u4e2d"]
+        ];
+        for (index = 0; index < multibyteCodecs.length; ++index) {
+            try {
+                if (new TextDecoder(multibyteCodecs[index][0], { fatal: true }).decode(new Uint8Array(multibyteCodecs[index][1])) !== multibyteCodecs[index][2])
+                    failures.push(multibyteCodecs[index][0]);
+            } catch (exception) {
+                failures.push(multibyteCodecs[index][0]);
+            }
+        }
+        setResult("text-codecs", !failures.length, failures.length ? "failed: " + failures.join(", ") : (singleByteCodecs.length + multibyteCodecs.length) + " retained decoders");
+    });
+
+    var editableProbe = document.getElementById("editable-probe");
+    var editableStatus = document.getElementById("editable-status");
+    editableProbe.addEventListener("input", function () {
+        editableStatus.textContent = "Editable input event: " + editableProbe.value.length + " character(s); content not echoed.";
+    }, false);
+
+    var fixedScrollValue = document.getElementById("fixed-scroll-value");
+    window.addEventListener("scroll", function () {
+        var offset = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        fixedScrollValue.textContent = String(Math.round(offset));
+    }, false);
+
+    var touchProbe = document.getElementById("touch-probe");
+    var touchStatus = document.getElementById("touch-status");
+    var pinchStatus = document.getElementById("pinch-status");
+    var touchEventCount = 0;
+    var maximumTouchCount = 0;
+    var pinchStartDistance = 0;
+    var pinchLastScale = 0;
+
+    function twoTouchDistance(touches) {
+        if (!touches || touches.length < 2)
+            return 0;
+        var deltaX = touches[0].clientX - touches[1].clientX;
+        var deltaY = touches[0].clientY - touches[1].clientY;
+        return Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+    }
+
+    function updateTouchStatus(event, phase) {
+        ++touchEventCount;
+        var activeCount = event.touches ? event.touches.length : 0;
+        if (activeCount > maximumTouchCount)
+            maximumTouchCount = activeCount;
+        touchStatus.textContent = phase + ": " + touchEventCount + " touch event(s), " + activeCount + " active, maximum " + maximumTouchCount + ".";
+        if (activeCount >= 2) {
+            var distance = twoTouchDistance(event.touches);
+            if (!pinchStartDistance)
+                pinchStartDistance = distance;
+            if (pinchStartDistance > 0) {
+                pinchLastScale = distance / pinchStartDistance;
+                pinchStatus.textContent = "Two-touch distance observed; relative scale " + pinchLastScale.toFixed(2) + ". Verify native page zoom visually.";
+            }
+        } else if (pinchLastScale > 0)
+            pinchStatus.textContent = "Two-touch sequence ended at relative scale " + pinchLastScale.toFixed(2) + ". Verify native page zoom visually.";
+    }
+
+    touchProbe.addEventListener("touchstart", function (event) {
+        if (event.touches && event.touches.length < 2) {
+            pinchStartDistance = 0;
+            pinchLastScale = 0;
+        }
+        updateTouchStatus(event, "touchstart");
+    }, false);
+    touchProbe.addEventListener("touchmove", function (event) {
+        updateTouchStatus(event, "touchmove");
+    }, false);
+    touchProbe.addEventListener("touchend", function (event) {
+        updateTouchStatus(event, "touchend");
+    }, false);
+    touchProbe.addEventListener("touchcancel", function (event) {
+        updateTouchStatus(event, "touchcancel");
+    }, false);
+    touchProbe.addEventListener("click", function () {
+        touchStatus.textContent = "Click event observed after touch; " + touchEventCount + " raw touch event(s) recorded.";
+    }, false);
+
+    var scrolledTargetStatus = document.getElementById("scrolled-target-status");
+    var scrolledTargetClicks = 0;
+    var scrolledTargetTouchEvents = 0;
+    var scrolledTargetSequence = [];
+    var scrolledTargets = document.querySelectorAll("[data-tap-target]");
+    var scrolledTargetIndex;
+    for (scrolledTargetIndex = 0; scrolledTargetIndex < scrolledTargets.length; ++scrolledTargetIndex) {
+        scrolledTargets[scrolledTargetIndex].addEventListener("touchstart", function () {
+            ++scrolledTargetTouchEvents;
+        }, false);
+        scrolledTargets[scrolledTargetIndex].addEventListener("touchend", function () {
+            ++scrolledTargetTouchEvents;
+        }, false);
+        scrolledTargets[scrolledTargetIndex].addEventListener("click", function (event) {
+            ++scrolledTargetClicks;
+            var name = this.getAttribute("data-tap-target");
+            scrolledTargetSequence.push(name);
+            if (scrolledTargetSequence.length > 12)
+                scrolledTargetSequence.shift();
+            var hit = document.elementFromPoint(event.clientX, event.clientY);
+            var hitName = hit && hit.getAttribute ? hit.getAttribute("data-tap-target") : "";
+            var hitMatched = hit === this || (this.contains && this.contains(hit));
+            document.body.setAttribute("data-last-tap-target", name);
+            scrolledTargetStatus.textContent = "Clicks " + scrolledTargetClicks + "; sequence " + scrolledTargetSequence.join("")
+                + "; last " + name + "; client " + Math.round(event.clientX) + "," + Math.round(event.clientY)
+                + "; elementFromPoint " + (hitName || (hit && hit.tagName) || "none")
+                + "; coordinate match " + (hitMatched ? "yes" : "NO")
+                + "; raw touch events " + scrolledTargetTouchEvents + ".";
+        }, false);
+    }
+
+    document.getElementById("record-native-result").addEventListener("click", function () {
+        var manualIDs = ["manual-scroll", "manual-edit", "manual-select", "manual-touch", "manual-scrolled-targets", "manual-pinch"];
+        var checked = 0;
+        var index;
+        for (index = 0; index < manualIDs.length; ++index) {
+            if (document.getElementById(manualIDs[index]).checked)
+                ++checked;
+        }
+        setResult("native", checked === manualIDs.length, checked + " of " + manualIDs.length + " device observations recorded");
+    }, false);
+
+    var activeHTTPSImage = null;
+    var HTTPSRequestSequence = 0;
+    document.getElementById("https-run").addEventListener("click", function () {
+        var URLField = document.getElementById("https-url");
+        var requestedURL = URLField.value.replace(/^\s+|\s+$/g, "");
+        var parsedURL = document.createElement("a");
+        parsedURL.href = requestedURL;
+        if (!requestedURL || String(parsedURL.protocol).toLowerCase() !== "https:") {
+            document.getElementById("https-status").textContent = "No request made: enter an HTTPS resource URL.";
+            setResult("https", false, "no request; HTTPS scheme required");
+            return;
+        }
+
+        ++HTTPSRequestSequence;
+        var requestSequence = HTTPSRequestSequence;
+        var fragmentIndex = requestedURL.indexOf("#");
+        var fragment = fragmentIndex >= 0 ? requestedURL.substring(fragmentIndex) : "";
+        var transferURL = fragmentIndex >= 0 ? requestedURL.substring(0, fragmentIndex) : requestedURL;
+        transferURL += (transferURL.indexOf("?") >= 0 ? "&" : "?") + "legacyIOSSmokeNonce=" + encodeURIComponent(String(new Date().getTime()) + "-" + requestSequence) + fragment;
+        if (activeHTTPSImage) {
+            activeHTTPSImage.onload = null;
+            activeHTTPSImage.onerror = null;
+            activeHTTPSImage.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+        }
+        var image = new Image();
+        activeHTTPSImage = image;
+        var finished = false;
+        var timeoutIdentifier = 0;
+
+        function finishHTTPS(passed, detail, status) {
+            if (finished || requestSequence !== HTTPSRequestSequence)
+                return;
+            finished = true;
+            window.clearTimeout(timeoutIdentifier);
+            image.onload = null;
+            image.onerror = null;
+            activeHTTPSImage = null;
+            document.getElementById("https-status").textContent = status;
+            setResult("https", passed, detail);
+        }
+
+        setPending("https", "end-to-end HTTPS resource request in progress");
+        document.getElementById("https-status").textContent = "HTTPS resource request in progress; URL is not echoed or logged.";
+        image.onload = function () {
+            var width = image.naturalWidth || image.width;
+            var height = image.naturalHeight || image.height;
+            finishHTTPS(width > 0 && height > 0, "transport resource loaded " + width + "x" + height + "; not certificate/JIT proof", "HTTPS image resource loaded. This is end-to-end transport evidence only.");
+        };
+        image.onerror = function () {
+            finishHTTPS(false, "transport resource failed; no response content retained", "HTTPS resource failed or was blocked. No URL, headers, or body were logged.");
+        };
+        timeoutIdentifier = window.setTimeout(function () {
+            finishHTTPS(false, "transport resource timed out", "HTTPS resource did not complete within 20 seconds.");
+            image.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+        }, 20000);
+        image.src = transferURL;
+        URLField.value = "";
+        requestedURL = "";
+        transferURL = "";
+    }, false);
+
+    var activeHTTPSPostFrame = null;
+    var HTTPSPostSequence = 0;
+    document.getElementById("https-post-run").addEventListener("click", function () {
+        var URLField = document.getElementById("https-post-url");
+        var requestedURL = URLField.value.replace(/^\s+|\s+$/g, "");
+        var parsedURL = document.createElement("a");
+        parsedURL.href = requestedURL;
+        if (!requestedURL || String(parsedURL.protocol).toLowerCase() !== "https:") {
+            document.getElementById("https-post-status").textContent = "No request made: enter an HTTPS endpoint URL.";
+            setResult("post", false, "no request; HTTPS scheme required");
+            return;
+        }
+
+        ++HTTPSPostSequence;
+        var requestSequence = HTTPSPostSequence;
+        var frameHost = document.getElementById("https-post-frame-host");
+        if (activeHTTPSPostFrame && activeHTTPSPostFrame.parentNode)
+            activeHTTPSPostFrame.parentNode.removeChild(activeHTTPSPostFrame);
+
+        var frame = document.createElement("iframe");
+        var frameName = "legacy-ios-post-" + requestSequence + "-" + String(new Date().getTime());
+        frame.setAttribute("name", frameName);
+        frame.style.display = "none";
+        activeHTTPSPostFrame = frame;
+        var initialized = false;
+        var finished = false;
+        var timeoutIdentifier = 0;
+
+        function finishHTTPSPost(passed, detail, status) {
+            if (finished || requestSequence !== HTTPSPostSequence)
+                return;
+            finished = true;
+            window.clearTimeout(timeoutIdentifier);
+            frame.onload = null;
+            document.getElementById("https-post-status").textContent = status;
+            setResult("post", passed, detail);
+        }
+
+        frame.onload = function () {
+            if (!initialized) {
+                initialized = true;
+                var form = document.createElement("form");
+                form.method = "post";
+                form.action = requestedURL;
+                form.target = frameName;
+                form.style.display = "none";
+                var nonce = document.createElement("input");
+                nonce.type = "hidden";
+                nonce.name = "legacyIOSPostNonce";
+                nonce.value = String(new Date().getTime()) + "-" + requestSequence;
+                form.appendChild(nonce);
+                frameHost.appendChild(form);
+                URLField.value = "";
+                requestedURL = "";
+                form.submit();
+                window.setTimeout(function () {
+                    if (form.parentNode)
+                        form.parentNode.removeChild(form);
+                }, 0);
+                return;
+            }
+            finishHTTPSPost(true, "target frame loaded; verify repository POST/TLS diagnostics", "POST target loaded. Confirm method, status, and certificate verification in the gated TLS log.");
+        };
+
+        setPending("post", "HTTPS form POST in progress");
+        document.getElementById("https-post-status").textContent = "POST request in progress; URL and body are not echoed or logged.";
+        timeoutIdentifier = window.setTimeout(function () {
+            finishHTTPSPost(false, "POST target timed out", "POST target did not complete within 20 seconds.");
+            if (frame.parentNode)
+                frame.parentNode.removeChild(frame);
+        }, 20000);
+        frame.src = "data:text/html,post-ready";
+        frameHost.appendChild(frame);
+    }, false);
+
+    setPending("image", "waiting for embedded PNG");
+    var image = document.getElementById("image-probe");
+    var imageFinished = false;
+    function imageDidLoad() {
+        if (imageFinished)
+            return;
+        imageFinished = true;
+        try {
+            var width = image.naturalWidth || image.width;
+            var height = image.naturalHeight || image.height;
+            var context = document.getElementById("canvas-probe").getContext("2d");
+            context.drawImage(image, 0, 0);
+            setResult("image", width === 1 && height === 1, "embedded 1x1 PNG decoded");
+        } catch (exception) {
+            setResult("image", false, exception.name || String(exception));
+        }
+    }
+    image.onload = imageDidLoad;
+    image.onerror = function () {
+        if (imageFinished)
+            return;
+        imageFinished = true;
+        setResult("image", false, "embedded PNG failed to decode");
+    };
+    if (image.complete)
+        window.setTimeout(imageDidLoad, 0);
+
+    function takeConfiguredSmokeURL(name) {
+        var metadata = document.getElementsByName(name);
+        if (!metadata.length)
+            return "";
+        var value = metadata[0].getAttribute("content") || "";
+        metadata[0].setAttribute("content", "");
+        return value;
+    }
+
+    var configuredHTTPSImageURL = takeConfiguredSmokeURL("legacy-ios-smoke-https-image-url");
+    if (configuredHTTPSImageURL) {
+        document.getElementById("https-url").value = configuredHTTPSImageURL;
+        window.setTimeout(function () {
+            document.getElementById("https-run").click();
+        }, 0);
+    }
+    var configuredHTTPSPostURL = takeConfiguredSmokeURL("legacy-ios-smoke-https-post-url");
+    if (configuredHTTPSPostURL) {
+        document.getElementById("https-post-url").value = configuredHTTPSPostURL;
+        window.setTimeout(function () {
+            document.getElementById("https-post-run").click();
+        }, 0);
+    }
+}());
+</script>
+</body>
+</html>

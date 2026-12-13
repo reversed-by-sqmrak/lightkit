@@ -1,0 +1,3269 @@
+{
+ "arm64": {
+  "classes": {
+   "BrowserTab": {
+    "ivars": [
+     [
+      "_engine",
+      0
+     ],
+     [
+      "_page",
+      8
+     ],
+     [
+      "_URL",
+      16
+     ],
+     [
+      "_lastCommittedURL",
+      24
+     ],
+     [
+      "_title",
+      32
+     ],
+     [
+      "_estimatedProgress",
+      40
+     ],
+     [
+      "_loading",
+      44
+     ],
+     [
+      "_loadsBundledSmokeTest",
+      45
+     ],
+     [
+      "_needsLoad",
+      46
+     ]
+    ],
+    "methods": [
+     "URL",
+     "dealloc",
+     "ensurePageWithFrame:delegate:",
+     "estimatedProgress",
+     "initWithEngine:URL:",
+     "isLoading",
+     "isUnloaded",
+     "lastCommittedURL",
+     "loadIfNeededWithError:",
+     "loadIfNeededWithStartPageHTMLString:error:",
+     "page",
+     "prepareToLoadURL:",
+     "setEstimatedProgress:",
+     "setLastCommittedURL:",
+     "setLoading:",
+     "setTitle:",
+     "setURL:",
+     "title",
+     "unloadPage"
+    ],
+    "own": 47,
+    "props": [
+     "URL",
+     "estimatedProgress",
+     "lastCommittedURL",
+     "loading",
+     "page",
+     "title",
+     "unloaded"
+    ],
+    "protocols": [],
+    "start": 8,
+    "super": "NSObject"
+   },
+   "BrowserViewController": {
+    "ivars": [
+     [
+      "_engine",
+      0
+     ],
+     [
+      "_statusBarBackdrop",
+      8
+     ],
+     [
+      "_titleLabel",
+      16
+     ],
+     [
+      "_addressBar",
+      24
+     ],
+     [
+      "_backButton",
+      32
+     ],
+     [
+      "_forwardButton",
+      40
+     ],
+     [
+      "_addressField",
+      48
+     ],
+     [
+      "_goButton",
+      56
+     ],
+     [
+      "_progressView",
+      64
+     ],
+     [
+      "_downloadIndicatorButton",
+      72
+     ],
+     [
+      "_webViewContainer",
+      80
+     ],
+     [
+      "_toolbar",
+      88
+     ],
+     [
+      "_reloadItem",
+      96
+     ],
+     [
+      "_libraryItem",
+      104
+     ],
+     [
+      "_tabsItem",
+      112
+     ],
+     [
+      "_settingsItem",
+      120
+     ],
+     [
+      "_tabs",
+      128
+     ],
+     [
+      "_selectedTabIndex",
+      136
+     ],
+     [
+      "_tabListViewController",
+      144
+     ],
+     [
+      "_libraryViewController",
+      152
+     ],
+     [
+      "_settingsViewController",
+      160
+     ],
+     [
+      "_browserPopoverController",
+      168
+     ],
+     [
+      "_presentedAuxiliaryViewController",
+      176
+     ],
+     [
+      "_documentInteractionController",
+      184
+     ],
+     [
+      "_pendingShareURL",
+      192
+     ],
+     [
+      "_viewHasAppeared",
+      200
+     ],
+     [
+      "_pageActivationScheduled",
+      201
+     ],
+     [
+      "_usesLaunchURLOverride",
+      202
+     ],
+     [
+      "_tabCycleProbeScheduled",
+      203
+     ]
+    ],
+    "methods": [
+     "URLFromAddressField",
+     "activateSelectedTabAfterPresentation",
+     "activateSelectedTabAndLoadIfNeeded:",
+     "addTab",
+     "bookmarkCurrentPage",
+     "bookmarksChanged:",
+     "capturePreviewForBookmarkURL:",
+     "closeTabAtIndex:",
+     "currentTab",
+     "currentURL",
+     "dealloc",
+     "didReceiveMemoryWarning",
+     "dismissAuxiliaryController",
+     "dismissDocumentInteractionController",
+     "documentInteractionControllerViewControllerForPreview:",
+     "downloadsChanged:",
+     "goBack:",
+     "goForward:",
+     "handleAutomationURL:",
+     "init",
+     "initWithEngine:",
+     "layoutChromeForCurrentSafeArea",
+     "loadAddress:",
+     "loadURLFromLibrary:",
+     "loadURLInCurrentTab:",
+     "loadView",
+     "maximumTabCount",
+     "openBrowserURL:",
+     "page:didChangeTitle:",
+     "page:didFailLoadingURL:error:",
+     "page:didFinishLoadingURL:",
+     "page:didRequestDownloadURL:suggestedFilename:",
+     "page:didRequestNewTabForURL:",
+     "page:didStartLoadingURL:",
+     "page:didUpdateEstimatedProgress:",
+     "pageDidChangeNavigationState:",
+     "persistSession",
+     "popoverControllerDidDismissPopover:",
+     "presentAuxiliaryController:fromBarButtonItem:",
+     "presentPendingShare",
+     "previewDataForPage:",
+     "refreshBrowserChrome",
+     "releaseViewReferences",
+     "reload:",
+     "restoreSession",
+     "runTabCycleProbeStep:",
+     "selectTabAtIndex:",
+     "selectedTabIndex",
+     "shareDownloadedFile:",
+     "shouldAutorotateToInterfaceOrientation:",
+     "showError:",
+     "showLibrary:",
+     "showLibraryDownloads:",
+     "showSettings:",
+     "showTabs:",
+     "tabForPage:",
+     "tabs",
+     "textFieldDidBeginEditing:",
+     "textFieldDidEndEditing:",
+     "textFieldShouldReturn:",
+     "viewDidAppear:",
+     "viewDidLayoutSubviews",
+     "viewDidUnload",
+     "writeAutomationResult:identifier:"
+    ],
+    "own": 204,
+    "props": [
+     "selectedTabIndex",
+     "tabs"
+    ],
+    "protocols": [
+     "LWKPageDelegate",
+     "UIDocumentInteractionControllerDelegate",
+     "UIPopoverControllerDelegate",
+     "UITextFieldDelegate"
+    ],
+    "start": 312,
+    "super": "UIViewController"
+   },
+   "LIBDiagnostics": {
+    "ivars": [],
+    "methods": [
+     "categoryStringFromMask:",
+     "configureEnvironmentFromDefaults",
+     "configureMainRunLoopHeartbeatForMask:",
+     "diagnosticApplicationDidBecomeActive:",
+     "diagnosticApplicationWillResignActive:",
+     "enabledMask",
+     "flushPersistentLog",
+     "isCategoryEnabled:",
+     "mainRunLoopHeartbeatFired:",
+     "maskFromCategoryString:",
+     "nameForCategory:",
+     "savedMaskForNextLaunch",
+     "setSavedMaskForNextLaunch:"
+    ],
+    "own": 0,
+    "props": [],
+    "protocols": [],
+    "start": 8,
+    "super": "NSObject"
+   },
+   "LIBSelectionHandleView": {
+    "ivars": [
+     [
+      "_owner",
+      0
+     ],
+     [
+      "_representsStart",
+      8
+     ],
+     [
+      "_horizontalText",
+      9
+     ],
+     [
+      "_edgeRectInDocument",
+      16
+     ]
+    ],
+    "methods": [
+     "anchorPointInView:",
+     "canBecomeFirstResponder",
+     "canPerformAction:withSender:",
+     "copy:",
+     "drawRect:",
+     "initWithOwner:representsStart:",
+     "representsStart",
+     "select:",
+     "selectAll:",
+     "setEdgeRectInDocument:horizontalText:"
+    ],
+    "own": 48,
+    "props": [],
+    "protocols": [],
+    "start": 96,
+    "super": "UIView"
+   },
+   "LIBTextInteractionController": {
+    "ivars": [
+     [
+      "_webView",
+      0
+     ],
+     [
+      "_documentHostView",
+      8
+     ],
+     [
+      "_menuResponder",
+      16
+     ],
+     [
+      "_caretLayer",
+      24
+     ],
+     [
+      "_selectionLayers",
+      32
+     ],
+     [
+      "_startHandleView",
+      40
+     ],
+     [
+      "_endHandleView",
+      48
+     ],
+     [
+      "_longPressRecognizer",
+      56
+     ],
+     [
+      "_containingScrollView",
+      64
+     ],
+     [
+      "_visibleDocumentRect",
+      72
+     ],
+     [
+      "_selectionBoundingRect",
+      104
+     ],
+     [
+      "_dragTouchOffset",
+      136
+     ],
+     [
+      "_selectionState",
+      152
+     ],
+     [
+      "_editableElementFocused",
+      160
+     ],
+     [
+      "_refreshScheduled",
+      161
+     ],
+     [
+      "_refreshAgain",
+      162
+     ],
+     [
+      "_refreshGeneration",
+      168
+     ],
+     [
+      "_showMenuAfterRefresh",
+      176
+     ],
+     [
+      "_draggingSelection",
+      177
+     ],
+     [
+      "_dragBaseIsStart",
+      178
+     ],
+     [
+      "_scrollViewWasEnabled",
+      179
+     ],
+     [
+      "_invalidated",
+      180
+     ],
+     [
+      "_elementActionSheet",
+      184
+     ],
+     [
+      "_elementLinkURL",
+      192
+     ],
+     [
+      "_elementImageURL",
+      200
+     ],
+     [
+      "_elementOpenButtonIndex",
+      208
+     ],
+     [
+      "_elementOpenNewTabButtonIndex",
+      216
+     ],
+     [
+      "_elementCopyButtonIndex",
+      224
+     ],
+     [
+      "_elementSaveImageButtonIndex",
+      232
+     ],
+     [
+      "_elementImageFetchConnection",
+      240
+     ],
+     [
+      "_elementImageFetchData",
+      248
+     ],
+     [
+      "_elementImageFetchIsForSaving",
+      256
+     ]
+    ],
+    "methods": [
+     "actionSheet:clickedButtonAtIndex:",
+     "actionSheet:didDismissWithButtonIndex:",
+     "applyCaretRefreshResultOnMainThread:",
+     "beginImageFetch:forSaving:",
+     "canPerformMenuAction:",
+     "cancelImageFetch",
+     "connection:didFailWithError:",
+     "connection:didReceiveData:",
+     "connectionDidFinishLoading:",
+     "copySelectedStringToPasteboardOnMainThread:",
+     "copySelection:",
+     "dealloc",
+     "didCompleteTapAtDocumentPoint:",
+     "dismissElementActionSheet",
+     "documentDidScrollToVisibleRect:",
+     "documentGeometryDidChange",
+     "editableElementFocusDidChange:",
+     "engineContentDidChange:",
+     "engineContentNameDidChangeOnMainThread:",
+     "ensureCaretLayerIsFrontmost",
+     "finishImageFetchWithImage:",
+     "finishSelectionDragShowingMenu:",
+     "gestureRecognizer:shouldReceiveTouch:",
+     "handleLongPress:",
+     "handleSelectionPan:",
+     "hasActiveTextInteraction",
+     "hideCaret",
+     "hideSelectionChrome",
+     "hideSelectionMenu",
+     "initWithWebView:documentHostView:menuResponder:",
+     "invalidate",
+     "navigationDidStart",
+     "positionSelectionMenuAnimated:",
+     "presentElementActionMenuWithInfo:",
+     "refreshCaret",
+     "resetCaretBlink",
+     "scheduleCaretRefresh",
+     "selectAllText:",
+     "selectWord:",
+     "showSelectionMenuAfterRefresh"
+    ],
+    "own": 257,
+    "props": [],
+    "protocols": [
+     "UIActionSheetDelegate",
+     "UIGestureRecognizerDelegate"
+    ],
+    "start": 8,
+    "super": "NSObject"
+   },
+   "LIBWAKDocumentHostView": {
+    "ivars": [
+     [
+      "_eventTarget",
+      0
+     ],
+     [
+      "_legacyOverflowSubviews",
+      8
+     ]
+    ],
+    "methods": [
+     "addLegacyOverflowSubview:",
+     "dealloc",
+     "eventTarget",
+     "hitTest:withEvent:",
+     "legacyOverflowSubviewAtPoint:",
+     "removeLegacyOverflowSubview:",
+     "setEventTarget:",
+     "touchesBegan:withEvent:",
+     "touchesCancelled:withEvent:",
+     "touchesEnded:withEvent:",
+     "touchesMoved:withEvent:"
+    ],
+    "own": 16,
+    "props": [
+     "eventTarget"
+    ],
+    "protocols": [],
+    "start": 96,
+    "super": "UIView"
+   },
+   "LIBWebViewHost": {
+    "ivars": [
+     [
+      "_delegate",
+      0
+     ],
+     [
+      "_scrollView",
+      8
+     ],
+     [
+      "_documentHostView",
+      16
+     ],
+     [
+      "_nativeOverflowScrollViews",
+      24
+     ],
+     [
+      "_nativeOverflowScrollViewsPendingInsertion",
+      32
+     ],
+     [
+      "_nativeOverflowScrollViewsPendingDeletion",
+      40
+     ],
+     [
+      "_nativeOverflowScrollViewsInInteraction",
+      48
+     ],
+     [
+      "_pendingNativeOverflowScrollUpdates",
+      56
+     ],
+     [
+      "_nativeOverflowScrollUpdatesInFlight",
+      64
+     ],
+     [
+      "_nativeOverflowScrollUpdateGeneration",
+      72
+     ],
+     [
+      "_textInteractionController",
+      80
+     ],
+     [
+      "_webView",
+      88
+     ],
+     [
+      "_wakWindow",
+      96
+     ],
+     [
+      "_memoryPressureTimer",
+      104
+     ],
+     [
+      "_backendResponsivenessHeartbeatPending",
+      112
+     ],
+     [
+      "_backendResponsivenessHeartbeatEnqueueTime",
+      120
+     ],
+     [
+      "_backendResponsivenessHeartbeatLastScheduledTime",
+      128
+     ],
+     [
+      "_backendResponsivenessHeartbeatGeneration",
+      136
+     ],
+     [
+      "_backendResponsivenessTerminationAttemptCount",
+      144
+     ],
+     [
+      "_acceleratedRootLayer",
+      152
+     ],
+     [
+      "_tapCandidate",
+      160
+     ],
+     [
+      "_tapStartLocation",
+      168
+     ],
+     [
+      "_tapStartViewportLocation",
+      184
+     ],
+     [
+      "_tapStartTimestamp",
+      200
+     ],
+     [
+      "_touchIsDragging",
+      208
+     ],
+     [
+      "_unavailableLabel",
+      216
+     ],
+     [
+      "_currentURL",
+      224
+     ],
+     [
+      "_title",
+      232
+     ],
+     [
+      "_documentVisibleRect",
+      240
+     ],
+     [
+      "_layoutViewportRect",
+      272
+     ],
+     [
+      "_documentSize",
+      304
+     ],
+     [
+      "_pendingDocumentSize",
+      320
+     ],
+     [
+      "_lastViewportSize",
+      336
+     ],
+     [
+      "_lastScrollOffset",
+      352
+     ],
+     [
+      "_keyboardFrameInScreenCoordinates",
+      368
+     ],
+     [
+      "_keyboardVisible",
+      400
+     ],
+     [
+      "_scrollingByUser",
+      401
+     ],
+     [
+      "_zoomingByUser",
+      402
+     ],
+     [
+      "_scrollReturnProbeActive",
+      403
+     ],
+     [
+      "_longFeedProbeActive",
+      404
+     ],
+     [
+      "_documentSizeApplyScheduled",
+      405
+     ],
+     [
+      "_documentGeometryWriteDeferredForZoom",
+      406
+     ],
+     [
+      "_scrollGeometryUpdateScheduled",
+      407
+     ],
+     [
+      "_scrollGeometryEngineFlushPending",
+      408
+     ],
+     [
+      "_scrollGeometryEngineFlushEnqueueTime",
+      416
+     ],
+     [
+      "_scrollGeometryTerminationAttemptCount",
+      424
+     ],
+     [
+      "_scrollTilingModeActive",
+      432
+     ],
+     [
+      "_fastImageScalingModeUpdateInFlight",
+      433
+     ],
+     [
+      "_desiredFastImageScalingMode",
+      434
+     ],
+     [
+      "_viewportObserverSynchronizationDeferred",
+      435
+     ],
+     [
+      "_scrollGeometryEngineFlushGeneration",
+      440
+     ],
+     [
+      "_pendingWebGeometryWrite",
+      448
+     ],
+     [
+      "_pendingScreenGeometryWrite",
+      449
+     ],
+     [
+      "_pendingTileScaleWrite",
+      450
+     ],
+     [
+      "_pendingTilingDirectionWrite",
+      451
+     ],
+     [
+      "_pendingTilingDirection",
+      456
+     ],
+     [
+      "_pendingScrollGeometryInputCount",
+      464
+     ],
+     [
+      "_navigationStateRefreshPending",
+      472
+     ],
+     [
+      "_navigationStateRefreshAgain",
+      473
+     ],
+     [
+      "_navigationStateRefreshGeneration",
+      480
+     ],
+     [
+      "_lastZoomScale",
+      488
+     ],
+     [
+      "_editableElementFocused",
+      496
+     ],
+     [
+      "_secureTextEntry",
+      497
+     ],
+     [
+      "_loading",
+      498
+     ],
+     [
+      "_canGoBack",
+      499
+     ],
+     [
+      "_canGoForward",
+      500
+     ],
+     [
+      "_loadingBundledPage",
+      501
+     ],
+     [
+      "_pageActive",
+      502
+     ],
+     [
+      "_pageDiscardPending",
+      503
+     ],
+     [
+      "_repositoryPageDiscarded",
+      504
+     ],
+     [
+      "_constrainedSubresourcePolicyEnabled",
+      505
+     ],
+     [
+      "_pageActivityDeferredForMemoryPressure",
+      506
+     ],
+     [
+      "_pageActivityDeferredInEngine",
+      507
+     ],
+     [
+      "_pageActivityDeferralGeneration",
+      512
+     ],
+     [
+      "_pageActivityDeferralAcknowledgedGeneration",
+      520
+     ],
+     [
+      "_pageActivityDeferralWatchdogAttemptCount",
+      528
+     ],
+     [
+      "_pageActivityDeferralGraceDeadline",
+      536
+     ],
+     [
+      "_pageActivityDeferralMinimumGraceDeadline",
+      544
+     ],
+     [
+      "_pageActivityGraceUpdateScheduled",
+      552
+     ],
+     [
+      "_mediaPlaybackSuspended",
+      553
+     ],
+     [
+      "_estimatedProgress",
+      556
+     ]
+    ],
+    "methods": [
+     "_webthread_webView:attachRootLayer:",
+     "addInputString:withFlags:",
+     "advanceLongFeedProbeOnMainThread:",
+     "applyDocumentSizeOnMainThread:",
+     "applyNavigationStateOnMainThread:",
+     "applyPendingDocumentSizeOnMainThread:",
+     "applyPendingScrollGeometryOnMainThread:",
+     "applyProgrammaticScrollPoint:animated:",
+     "applyProgrammaticScrollPointOnMainThread:",
+     "applyViewportArgumentsOnMainThread:",
+     "automationInsertText:",
+     "automationScrollToDocumentPoint:animated:",
+     "automationState",
+     "automationTapAtViewportPoint:",
+     "automationViewportElementMatchingSelector:atIndex:",
+     "becomeFirstResponder",
+     "beginPageActivityDeferralGracePeriod:",
+     "canBecomeFirstResponder",
+     "canGoBack",
+     "canGoForward",
+     "canPerformAction:withSender:",
+     "checkPageActivityDeferralApplyWatchdogOnMainThread:",
+     "checkScrollEngineStallWatchdogOnMainThread:",
+     "completeBackendResponsivenessHeartbeatOnMainThread:",
+     "completeFastImageScalingModeUpdateOnMainThread:",
+     "completeNativeOverflowScrollUpdateOnMainThread:",
+     "completePageActivityDeferralOnMainThread:",
+     "completePendingScrollGeometryOnMainThread:",
+     "configureScrollGesturePriority",
+     "contentsPointForWebView:",
+     "copy:",
+     "currentURL",
+     "dealloc",
+     "delegate",
+     "deleteBackward",
+     "deleteFromInput",
+     "deleteFromInputWithFlags:",
+     "didMoveToWindow",
+     "disableFastImageScalingAfterScrollingOnMainThread:",
+     "discardForMemoryPressure",
+     "discardPageForMemoryPressure",
+     "dispatchPendingNativeOverflowScrollUpdateForKey:",
+     "documentVisibleRectConsideringKeyboard",
+     "documentVisibleRectForWebView:",
+     "enqueueKeyEventType:text:timeStamp:",
+     "enqueueMouseEventType:timeStamp:location:",
+     "estimatedProgress",
+     "finishLongFeedProbeStepOnMainThread:",
+     "finishNativeOverflowScrollViewInteraction:",
+     "finishScrollingInteraction",
+     "goBackWithError:",
+     "goForwardWithError:",
+     "handleKeyAppCommandForCurrentEvent",
+     "handleKeyTextCommandForCurrentEvent",
+     "hasText",
+     "hostViewportRectConsideringKeyboard",
+     "initWithFrame:",
+     "insertText:",
+     "installLongFeedProbeObserverOnMainThread:",
+     "installUnavailableLabel",
+     "isEngineAvailable",
+     "isNativeOverflowScrollView:",
+     "isRepositoryWebKitAvailable",
+     "isSecureTextEntry",
+     "keyboardWillHide:",
+     "keyboardWillShow:",
+     "layoutSubviews",
+     "layoutViewportRectForVisibleRect:",
+     "loadBrowserSchemeRedirectOnMainThread:",
+     "loadBundledPageMarkup:displayURLString:originURLString:source:error:",
+     "loadBundledPageResource:displayURLString:originURLString:smokeTest:error:",
+     "loadBundledSmokeTestWithError:",
+     "loadBundledStartPageWithError:",
+     "loadStartPageHTMLString:error:",
+     "loadURL:error:",
+     "logLongFeedProbeStateOnMainThread:",
+     "logPageMediaStateOnMainThread:",
+     "logScrollReturnProbeStateOnMainThread:",
+     "memoryPressureTimerFired:",
+     "nativeView",
+     "notifyDownloadRequestedOnMainThread:",
+     "notifyLoadFailedOnMainThread:",
+     "notifyLoadFinishedOnMainThread:",
+     "notifyLoadStartedOnMainThread:",
+     "notifyTitleChangedOnMainThread:",
+     "openLinkInNewTab:",
+     "progressEstimateChanged:",
+     "progressStarted:",
+     "refreshNavigationStateOnMainThread:",
+     "releaseMemoryAfterDiscardingPage",
+     "reloadWithError:",
+     "removeAllNativeOverflowScrollViews",
+     "replaceAcceleratedRootLayer:",
+     "resetDocumentGeometryOnMainThread:",
+     "resetZoomConfigurationOnMainThread",
+     "resignFirstResponder",
+     "restoreNormalTilingAfterScrollingOnMainThread:",
+     "resumePageActivityAfterScrollingOnMainThread:",
+     "returnScrollProbeToTopOnMainThread:",
+     "schedulePendingScrollGeometryUpdate",
+     "scrollViewDidEndDecelerating:",
+     "scrollViewDidEndDragging:willDecelerate:",
+     "scrollViewDidEndScrollingAnimation:",
+     "scrollViewDidEndZooming:withView:atScale:",
+     "scrollViewDidScroll:",
+     "scrollViewDidZoom:",
+     "scrollViewWillBeginDecelerating:",
+     "scrollViewWillBeginDragging:",
+     "scrollViewWillBeginZooming:withView:",
+     "select:",
+     "selectAll:",
+     "setActive:",
+     "setDelegate:",
+     "setDocumentHostViewOrigin",
+     "setEstimatedProgressOnMainThread:",
+     "setFastImageScalingMode:",
+     "setKeyboardInputStateOnMainThread:",
+     "setPageActive:",
+     "setPageActivityDeferredForMemoryPressure:",
+     "startLongFeedProbeOnMainThread:",
+     "startScrollReturnProbeOnMainThread:",
+     "synchronizeNativeOverflowScrollView:userScroll:",
+     "synchronizeScrollGeometryForUserScroll:",
+     "title",
+     "touchesBegan:withEvent:",
+     "touchesCancelled:withEvent:",
+     "touchesEnded:withEvent:",
+     "touchesMoved:withEvent:",
+     "unavailableReason",
+     "updateBackendResponsivenessHeartbeatOnMainThread",
+     "updateDocumentHostGeometryForSize:",
+     "updateMemoryPressureTimer",
+     "updatePageActivityDeferralAfterDelayOnMainThread:",
+     "updatePageActivityDeferralForMemoryPressure",
+     "viewForZoomingInScrollView:",
+     "webThreadWebView:resource:willSendRequest:redirectResponse:fromDataSource:",
+     "webThreadWebViewDidLayout:byScrolling:",
+     "webView:addMessageToConsole:withSource:",
+     "webView:decidePolicyForMIMEType:request:frame:decisionListener:",
+     "webView:decidePolicyForNavigationAction:request:frame:decisionListener:",
+     "webView:didChangeLocationWithinPageForFrame:",
+     "webView:didCommitLoadForFrame:",
+     "webView:didCreateOrUpdateScrollingLayer:withContentsLayer:scrollSize:forNode:allowHorizontalScrollbar:allowVerticalScrollbar:",
+     "webView:didFailLoadWithError:forFrame:",
+     "webView:didFailProvisionalLoadWithError:forFrame:",
+     "webView:didFinishLoadForFrame:",
+     "webView:didFirstLayoutInFrame:",
+     "webView:didReceiveTitle:forFrame:",
+     "webView:didReceiveViewportArguments:",
+     "webView:didStartProvisionalLoadForFrame:",
+     "webView:elementDidBlurNode:",
+     "webView:elementDidFocusNode:",
+     "webView:shouldScrollToPoint:forFrame:",
+     "webView:willRemoveScrollingLayer:withContentsLayer:forNode:",
+     "webViewDidCommitCompositingLayerChanges:"
+    ],
+    "own": 560,
+    "props": [
+     "autocapitalizationType",
+     "autocorrectionType",
+     "canGoBack",
+     "canGoForward",
+     "currentURL",
+     "delegate",
+     "enablesReturnKeyAutomatically",
+     "engineAvailable",
+     "estimatedProgress",
+     "keyboardAppearance",
+     "keyboardType",
+     "nativeView",
+     "repositoryWebKitAvailable",
+     "returnKeyType",
+     "secureTextEntry",
+     "spellCheckingType",
+     "title",
+     "unavailableReason"
+    ],
+    "protocols": [
+     "LWKPage",
+     "LWKPageAutomation",
+     "UIKeyInput",
+     "UIScrollViewDelegate"
+    ],
+    "start": 96,
+    "super": "UIView"
+   },
+   "LWKAppDelegate": {
+    "ivars": [
+     [
+      "_window",
+      0
+     ]
+    ],
+    "methods": [
+     "application:didFinishLaunchingWithOptions:",
+     "application:handleOpenURL:",
+     "application:openURL:sourceApplication:annotation:",
+     "applicationDidEnterBackground:",
+     "applicationWillTerminate:",
+     "dealloc",
+     "handleExternalURL:",
+     "setWindow:",
+     "window"
+    ],
+    "own": 8,
+    "props": [
+     "window"
+    ],
+    "protocols": [
+     "UIApplicationDelegate"
+    ],
+    "start": 8,
+    "super": "NSObject"
+   },
+   "LWKBrowserDataStore": {
+    "ivars": [
+     [
+      "_path",
+      0
+     ],
+     [
+      "_previewDirectory",
+      8
+     ],
+     [
+      "_bookmarks",
+      16
+     ],
+     [
+      "_history",
+      24
+     ]
+    ],
+    "methods": [
+     "addBookmarkForURL:title:",
+     "addBookmarkForURL:title:previewData:",
+     "bookmarks",
+     "clearHistory",
+     "dealloc",
+     "hasBookmarkForURL:",
+     "history",
+     "indexOfBookmarkForURLString:",
+     "init",
+     "load",
+     "newPreviewFilename",
+     "previewDataForBookmarkEntry:",
+     "previewPathForFilename:",
+     "recordVisitToURL:title:",
+     "removeBookmarkAtIndex:",
+     "save",
+     "sharedStore",
+     "updateBookmarkForURL:title:previewData:",
+     "upsertBookmarkForURL:title:previewData:createIfMissing:"
+    ],
+    "own": 32,
+    "props": [
+     "bookmarks",
+     "history"
+    ],
+    "protocols": [],
+    "start": 8,
+    "super": "NSObject"
+   },
+   "LWKConstrainedSitePolicy": {
+    "ivars": [],
+    "methods": [
+     "shouldBlockSubresourceURL:mainDocumentURL:constrainedDevice:"
+    ],
+    "own": 0,
+    "props": [],
+    "protocols": [],
+    "start": 8,
+    "super": "NSObject"
+   },
+   "LWKDeviceProfile": {
+    "ivars": [],
+    "methods": [
+     "availableProfiles",
+     "configureEnvironmentFromDefaults",
+     "effectiveMemoryBytes",
+     "isConstrainedDevice",
+     "savedProfile",
+     "setSavedProfile:"
+    ],
+    "own": 0,
+    "props": [],
+    "protocols": [],
+    "start": 8,
+    "super": "NSObject"
+   },
+   "LWKDownloadItem": {
+    "ivars": [
+     [
+      "_identifier",
+      0
+     ],
+     [
+      "_URL",
+      8
+     ],
+     [
+      "_filename",
+      16
+     ],
+     [
+      "_destinationPath",
+      24
+     ],
+     [
+      "_temporaryPath",
+      32
+     ],
+     [
+      "_errorDescription",
+      40
+     ],
+     [
+      "_receivedBytes",
+      48
+     ],
+     [
+      "_expectedBytes",
+      56
+     ],
+     [
+      "_state",
+      64
+     ],
+     [
+      "_connection",
+      72
+     ],
+     [
+      "_fileHandle",
+      80
+     ]
+    ],
+    "methods": [
+     "URL",
+     "connection",
+     "dealloc",
+     "destinationPath",
+     "dictionaryRepresentation",
+     "errorDescription",
+     "expectedBytes",
+     "fileHandle",
+     "filename",
+     "identifier",
+     "initWithDictionary:",
+     "progress",
+     "receivedBytes",
+     "setConnection:",
+     "setDestinationPath:",
+     "setErrorDescription:",
+     "setExpectedBytes:",
+     "setFileHandle:",
+     "setFilename:",
+     "setIdentifier:",
+     "setReceivedBytes:",
+     "setState:",
+     "setTemporaryPath:",
+     "setURL:",
+     "state",
+     "stateDescription",
+     "temporaryPath"
+    ],
+    "own": 88,
+    "props": [
+     "URL",
+     "connection",
+     "destinationPath",
+     "errorDescription",
+     "expectedBytes",
+     "fileHandle",
+     "filename",
+     "identifier",
+     "progress",
+     "receivedBytes",
+     "state",
+     "stateDescription",
+     "temporaryPath"
+    ],
+    "protocols": [],
+    "start": 8,
+    "super": "NSObject"
+   },
+   "LWKDownloadManager": {
+    "ivars": [
+     [
+      "_downloadDirectory",
+      0
+     ],
+     [
+      "_metadataPath",
+      8
+     ],
+     [
+      "_downloads",
+      16
+     ],
+     [
+      "_lastProgressNotificationTime",
+      24
+     ]
+    ],
+    "methods": [
+     "beginDownload:",
+     "cancelDownload:",
+     "clearFinishedDownloads",
+     "closeTemporaryFileForDownload:removeFile:",
+     "connection:didFailWithError:",
+     "connection:didReceiveData:",
+     "connection:didReceiveResponse:",
+     "connectionDidFinishLoading:",
+     "dealloc",
+     "downloadForConnection:",
+     "downloads",
+     "filenameFromContentDispositionQueryParameter:",
+     "init",
+     "load",
+     "notifyProgressIfNeeded",
+     "removeDownload:",
+     "retryDownload:",
+     "safeFilename:forURL:",
+     "saveAndNotify",
+     "sharedManager",
+     "startDownloadFromURL:suggestedFilename:",
+     "uniqueDestinationPathForFilename:"
+    ],
+    "own": 32,
+    "props": [
+     "downloads"
+    ],
+    "protocols": [],
+    "start": 8,
+    "super": "NSObject"
+   },
+   "LWKProgressView": {
+    "ivars": [
+     [
+      "_progressImageView",
+      0
+     ],
+     [
+      "_backgroundImageView",
+      8
+     ],
+     [
+      "_progress",
+      16
+     ],
+     [
+      "_editing",
+      20
+     ]
+    ],
+    "methods": [
+     "dealloc",
+     "initWithFrame:",
+     "isEditing",
+     "layoutSubviews",
+     "progress",
+     "setEditing:",
+     "setProgress:",
+     "updateImageViewGeometry:forProgress:"
+    ],
+    "own": 21,
+    "props": [
+     "editing",
+     "progress"
+    ],
+    "protocols": [],
+    "start": 96,
+    "super": "UIView"
+   },
+   "LWKStartPageBuilder": {
+    "ivars": [],
+    "methods": [
+     "HTMLString"
+    ],
+    "own": 0,
+    "props": [],
+    "protocols": [],
+    "start": 8,
+    "super": "NSObject"
+   },
+   "LWKURLResolver": {
+    "ivars": [],
+    "methods": [
+     "HTTPURLFromExternalOpenURL:",
+     "URLFromUserInput:",
+     "defaultSearchURLTemplate",
+     "isValidSearchURLTemplate:",
+     "resetSearchURLTemplate",
+     "searchURLForQuery:",
+     "searchURLTemplate",
+     "setSearchURLTemplate:"
+    ],
+    "own": 0,
+    "props": [],
+    "protocols": [],
+    "start": 8,
+    "super": "NSObject"
+   },
+   "LWKWebKitLegacyEngine": {
+    "ivars": [],
+    "methods": [
+     "newPage",
+     "releaseMemoryAfterDiscardingPages"
+    ],
+    "own": 0,
+    "props": [],
+    "protocols": [
+     "LWKEngine"
+    ],
+    "start": 8,
+    "super": "NSObject"
+   },
+   "LibraryViewController": {
+    "ivars": [
+     [
+      "_browserViewController",
+      0
+     ],
+     [
+      "_modeControl",
+      8
+     ],
+     [
+      "_tableView",
+      16
+     ],
+     [
+      "_toolbar",
+      24
+     ],
+     [
+      "_bookmarkItem",
+      32
+     ],
+     [
+      "_clearItem",
+      40
+     ],
+     [
+      "_pendingMode",
+      48
+     ]
+    ],
+    "methods": [
+     "addBookmark:",
+     "browserViewController",
+     "cancelDownloadAccessoryTapped:",
+     "clearHistory:",
+     "close:",
+     "dealloc",
+     "downloadAccessoryButtonWithGlyph:tag:action:",
+     "downloadsChanged:",
+     "init",
+     "loadView",
+     "modeChanged:",
+     "newModeControl",
+     "retryDownloadAccessoryTapped:",
+     "selectDownloadsMode",
+     "setBrowserViewController:",
+     "tableView:canEditRowAtIndexPath:",
+     "tableView:cellForRowAtIndexPath:",
+     "tableView:commitEditingStyle:forRowAtIndexPath:",
+     "tableView:didSelectRowAtIndexPath:",
+     "tableView:numberOfRowsInSection:",
+     "updateToolbar",
+     "viewDidLayoutSubviews",
+     "viewDidUnload",
+     "viewWillAppear:",
+     "visibleEntries"
+    ],
+    "own": 56,
+    "props": [
+     "browserViewController"
+    ],
+    "protocols": [
+     "UITableViewDataSource",
+     "UITableViewDelegate"
+    ],
+    "start": 312,
+    "super": "UIViewController"
+   },
+   "SettingsViewController": {
+    "ivars": [
+     [
+      "_browserViewController",
+      0
+     ],
+     [
+      "_scrollView",
+      8
+     ],
+     [
+      "_defaultURLLabel",
+      16
+     ],
+     [
+      "_useCurrentPageButton",
+      24
+     ],
+     [
+      "_searchTemplateField",
+      32
+     ],
+     [
+      "_searchTemplateStatusLabel",
+      40
+     ],
+     [
+      "_deviceProfileControl",
+      48
+     ],
+     [
+      "_diagnosticsValueLabel",
+      56
+     ],
+     [
+      "_diagnosticSwitches",
+      64
+     ]
+    ],
+    "methods": [
+     "browserViewController",
+     "dealloc",
+     "defaultNewTabURLString",
+     "deviceProfileChanged:",
+     "diagnosticSwitchChanged:",
+     "init",
+     "loadView",
+     "resetDefaultNewTabURLString",
+     "resetDefaultURL:",
+     "resetSearchTemplate:",
+     "saveSearchTemplate:",
+     "setBrowserViewController:",
+     "setDefaultNewTabURLString:",
+     "textFieldShouldReturn:",
+     "updateControls",
+     "useCurrentPage:",
+     "viewDidUnload",
+     "viewWillAppear:"
+    ],
+    "own": 72,
+    "props": [
+     "browserViewController"
+    ],
+    "protocols": [
+     "UITextFieldDelegate"
+    ],
+    "start": 312,
+    "super": "UIViewController"
+   },
+   "TabListViewController": {
+    "ivars": [
+     [
+      "_browserViewController",
+      0
+     ]
+    ],
+    "methods": [
+     "browserViewController",
+     "init",
+     "numberOfSectionsInTableView:",
+     "setBrowserViewController:",
+     "tableView:canEditRowAtIndexPath:",
+     "tableView:cellForRowAtIndexPath:",
+     "tableView:commitEditingStyle:forRowAtIndexPath:",
+     "tableView:didSelectRowAtIndexPath:",
+     "tableView:numberOfRowsInSection:",
+     "tableView:titleForHeaderInSection:",
+     "viewWillAppear:"
+    ],
+    "own": 8,
+    "props": [
+     "browserViewController"
+    ],
+    "protocols": [],
+    "start": 312,
+    "super": "UITableViewController"
+   }
+  },
+  "protocols": {
+   "LWKEngine": {
+    "methods": [
+     "newPage",
+     "releaseMemoryAfterDiscardingPages"
+    ],
+    "optional": [],
+    "props": []
+   },
+   "LWKPage": {
+    "methods": [
+     "canGoBack",
+     "canGoForward",
+     "currentURL",
+     "delegate",
+     "discardForMemoryPressure",
+     "estimatedProgress",
+     "goBackWithError:",
+     "goForwardWithError:",
+     "isEngineAvailable",
+     "loadBundledSmokeTestWithError:",
+     "loadBundledStartPageWithError:",
+     "loadStartPageHTMLString:error:",
+     "loadURL:error:",
+     "nativeView",
+     "reloadWithError:",
+     "setActive:",
+     "setDelegate:",
+     "title",
+     "unavailableReason"
+    ],
+    "optional": [],
+    "props": [
+     "canGoBack",
+     "canGoForward",
+     "currentURL",
+     "delegate",
+     "engineAvailable",
+     "estimatedProgress",
+     "nativeView",
+     "title",
+     "unavailableReason"
+    ]
+   },
+   "LWKPageAutomation": {
+    "methods": [
+     "automationInsertText:",
+     "automationScrollToDocumentPoint:animated:",
+     "automationState",
+     "automationTapAtViewportPoint:",
+     "automationViewportElementMatchingSelector:atIndex:"
+    ],
+    "optional": [],
+    "props": []
+   },
+   "LWKPageDelegate": {
+    "methods": [],
+    "optional": [
+     "page:didChangeTitle:",
+     "page:didFailLoadingURL:error:",
+     "page:didFinishLoadingURL:",
+     "page:didRequestDownloadURL:suggestedFilename:",
+     "page:didRequestNewTabForURL:",
+     "page:didStartLoadingURL:",
+     "page:didUpdateEstimatedProgress:",
+     "page:discardInactivePagesForNavigationAtResidentBytes:",
+     "pageDidChangeNavigationState:"
+    ],
+    "props": []
+   }
+  }
+ },
+ "armv7": {
+  "classes": {
+   "BrowserTab": {
+    "ivars": [
+     [
+      "_engine",
+      0
+     ],
+     [
+      "_page",
+      4
+     ],
+     [
+      "_URL",
+      8
+     ],
+     [
+      "_lastCommittedURL",
+      12
+     ],
+     [
+      "_title",
+      16
+     ],
+     [
+      "_estimatedProgress",
+      20
+     ],
+     [
+      "_loading",
+      24
+     ],
+     [
+      "_loadsBundledSmokeTest",
+      25
+     ],
+     [
+      "_needsLoad",
+      26
+     ]
+    ],
+    "methods": [
+     "URL",
+     "dealloc",
+     "ensurePageWithFrame:delegate:",
+     "estimatedProgress",
+     "initWithEngine:URL:",
+     "isLoading",
+     "isUnloaded",
+     "lastCommittedURL",
+     "loadIfNeededWithError:",
+     "loadIfNeededWithStartPageHTMLString:error:",
+     "page",
+     "prepareToLoadURL:",
+     "setEstimatedProgress:",
+     "setLastCommittedURL:",
+     "setLoading:",
+     "setTitle:",
+     "setURL:",
+     "title",
+     "unloadPage"
+    ],
+    "own": 27,
+    "props": [
+     "URL",
+     "estimatedProgress",
+     "lastCommittedURL",
+     "loading",
+     "page",
+     "title",
+     "unloaded"
+    ],
+    "protocols": [],
+    "start": 4,
+    "super": "NSObject"
+   },
+   "BrowserViewController": {
+    "ivars": [
+     [
+      "_engine",
+      0
+     ],
+     [
+      "_statusBarBackdrop",
+      4
+     ],
+     [
+      "_titleLabel",
+      8
+     ],
+     [
+      "_addressBar",
+      12
+     ],
+     [
+      "_backButton",
+      16
+     ],
+     [
+      "_forwardButton",
+      20
+     ],
+     [
+      "_addressField",
+      24
+     ],
+     [
+      "_goButton",
+      28
+     ],
+     [
+      "_progressView",
+      32
+     ],
+     [
+      "_downloadIndicatorButton",
+      36
+     ],
+     [
+      "_webViewContainer",
+      40
+     ],
+     [
+      "_toolbar",
+      44
+     ],
+     [
+      "_reloadItem",
+      48
+     ],
+     [
+      "_libraryItem",
+      52
+     ],
+     [
+      "_tabsItem",
+      56
+     ],
+     [
+      "_settingsItem",
+      60
+     ],
+     [
+      "_tabs",
+      64
+     ],
+     [
+      "_selectedTabIndex",
+      68
+     ],
+     [
+      "_tabListViewController",
+      72
+     ],
+     [
+      "_libraryViewController",
+      76
+     ],
+     [
+      "_settingsViewController",
+      80
+     ],
+     [
+      "_browserPopoverController",
+      84
+     ],
+     [
+      "_presentedAuxiliaryViewController",
+      88
+     ],
+     [
+      "_documentInteractionController",
+      92
+     ],
+     [
+      "_pendingShareURL",
+      96
+     ],
+     [
+      "_viewHasAppeared",
+      100
+     ],
+     [
+      "_pageActivationScheduled",
+      101
+     ],
+     [
+      "_usesLaunchURLOverride",
+      102
+     ],
+     [
+      "_tabCycleProbeScheduled",
+      103
+     ]
+    ],
+    "methods": [
+     "URLFromAddressField",
+     "activateSelectedTabAfterPresentation",
+     "activateSelectedTabAndLoadIfNeeded:",
+     "addTab",
+     "bookmarkCurrentPage",
+     "bookmarksChanged:",
+     "capturePreviewForBookmarkURL:",
+     "closeTabAtIndex:",
+     "currentTab",
+     "currentURL",
+     "dealloc",
+     "didReceiveMemoryWarning",
+     "dismissAuxiliaryController",
+     "dismissDocumentInteractionController",
+     "documentInteractionControllerViewControllerForPreview:",
+     "downloadsChanged:",
+     "goBack:",
+     "goForward:",
+     "handleAutomationURL:",
+     "init",
+     "initWithEngine:",
+     "layoutChromeForCurrentSafeArea",
+     "loadAddress:",
+     "loadURLFromLibrary:",
+     "loadURLInCurrentTab:",
+     "loadView",
+     "maximumTabCount",
+     "openBrowserURL:",
+     "page:didChangeTitle:",
+     "page:didFailLoadingURL:error:",
+     "page:didFinishLoadingURL:",
+     "page:didRequestDownloadURL:suggestedFilename:",
+     "page:didRequestNewTabForURL:",
+     "page:didStartLoadingURL:",
+     "page:didUpdateEstimatedProgress:",
+     "pageDidChangeNavigationState:",
+     "persistSession",
+     "popoverControllerDidDismissPopover:",
+     "presentAuxiliaryController:fromBarButtonItem:",
+     "presentPendingShare",
+     "previewDataForPage:",
+     "refreshBrowserChrome",
+     "releaseViewReferences",
+     "reload:",
+     "restoreSession",
+     "runTabCycleProbeStep:",
+     "selectTabAtIndex:",
+     "selectedTabIndex",
+     "shareDownloadedFile:",
+     "shouldAutorotateToInterfaceOrientation:",
+     "showError:",
+     "showLibrary:",
+     "showLibraryDownloads:",
+     "showSettings:",
+     "showTabs:",
+     "tabForPage:",
+     "tabs",
+     "textFieldDidBeginEditing:",
+     "textFieldDidEndEditing:",
+     "textFieldShouldReturn:",
+     "viewDidAppear:",
+     "viewDidLayoutSubviews",
+     "viewDidUnload",
+     "writeAutomationResult:identifier:"
+    ],
+    "own": 104,
+    "props": [
+     "selectedTabIndex",
+     "tabs"
+    ],
+    "protocols": [
+     "LWKPageDelegate",
+     "UIDocumentInteractionControllerDelegate",
+     "UIPopoverControllerDelegate",
+     "UITextFieldDelegate"
+    ],
+    "start": 132,
+    "super": "UIViewController"
+   },
+   "LIBDiagnostics": {
+    "ivars": [],
+    "methods": [
+     "categoryStringFromMask:",
+     "configureEnvironmentFromDefaults",
+     "configureMainRunLoopHeartbeatForMask:",
+     "diagnosticApplicationDidBecomeActive:",
+     "diagnosticApplicationWillResignActive:",
+     "enabledMask",
+     "flushPersistentLog",
+     "isCategoryEnabled:",
+     "mainRunLoopHeartbeatFired:",
+     "maskFromCategoryString:",
+     "nameForCategory:",
+     "savedMaskForNextLaunch",
+     "setSavedMaskForNextLaunch:"
+    ],
+    "own": 0,
+    "props": [],
+    "protocols": [],
+    "start": 4,
+    "super": "NSObject"
+   },
+   "LIBSelectionHandleView": {
+    "ivars": [
+     [
+      "_owner",
+      0
+     ],
+     [
+      "_representsStart",
+      4
+     ],
+     [
+      "_horizontalText",
+      5
+     ],
+     [
+      "_edgeRectInDocument",
+      8
+     ]
+    ],
+    "methods": [
+     "anchorPointInView:",
+     "canBecomeFirstResponder",
+     "canPerformAction:withSender:",
+     "copy:",
+     "drawRect:",
+     "initWithOwner:representsStart:",
+     "representsStart",
+     "select:",
+     "selectAll:",
+     "setEdgeRectInDocument:horizontalText:"
+    ],
+    "own": 24,
+    "props": [],
+    "protocols": [],
+    "start": 44,
+    "super": "UIView"
+   },
+   "LIBTextInteractionController": {
+    "ivars": [
+     [
+      "_webView",
+      0
+     ],
+     [
+      "_documentHostView",
+      4
+     ],
+     [
+      "_menuResponder",
+      8
+     ],
+     [
+      "_caretLayer",
+      12
+     ],
+     [
+      "_selectionLayers",
+      16
+     ],
+     [
+      "_startHandleView",
+      20
+     ],
+     [
+      "_endHandleView",
+      24
+     ],
+     [
+      "_longPressRecognizer",
+      28
+     ],
+     [
+      "_containingScrollView",
+      32
+     ],
+     [
+      "_visibleDocumentRect",
+      36
+     ],
+     [
+      "_selectionBoundingRect",
+      52
+     ],
+     [
+      "_dragTouchOffset",
+      68
+     ],
+     [
+      "_selectionState",
+      76
+     ],
+     [
+      "_editableElementFocused",
+      80
+     ],
+     [
+      "_refreshScheduled",
+      81
+     ],
+     [
+      "_refreshAgain",
+      82
+     ],
+     [
+      "_refreshGeneration",
+      84
+     ],
+     [
+      "_showMenuAfterRefresh",
+      88
+     ],
+     [
+      "_draggingSelection",
+      89
+     ],
+     [
+      "_dragBaseIsStart",
+      90
+     ],
+     [
+      "_scrollViewWasEnabled",
+      91
+     ],
+     [
+      "_invalidated",
+      92
+     ],
+     [
+      "_elementActionSheet",
+      96
+     ],
+     [
+      "_elementLinkURL",
+      100
+     ],
+     [
+      "_elementImageURL",
+      104
+     ],
+     [
+      "_elementOpenButtonIndex",
+      108
+     ],
+     [
+      "_elementOpenNewTabButtonIndex",
+      112
+     ],
+     [
+      "_elementCopyButtonIndex",
+      116
+     ],
+     [
+      "_elementSaveImageButtonIndex",
+      120
+     ],
+     [
+      "_elementImageFetchConnection",
+      124
+     ],
+     [
+      "_elementImageFetchData",
+      128
+     ],
+     [
+      "_elementImageFetchIsForSaving",
+      132
+     ]
+    ],
+    "methods": [
+     "actionSheet:clickedButtonAtIndex:",
+     "actionSheet:didDismissWithButtonIndex:",
+     "applyCaretRefreshResultOnMainThread:",
+     "beginImageFetch:forSaving:",
+     "canPerformMenuAction:",
+     "cancelImageFetch",
+     "connection:didFailWithError:",
+     "connection:didReceiveData:",
+     "connectionDidFinishLoading:",
+     "copySelectedStringToPasteboardOnMainThread:",
+     "copySelection:",
+     "dealloc",
+     "didCompleteTapAtDocumentPoint:",
+     "dismissElementActionSheet",
+     "documentDidScrollToVisibleRect:",
+     "documentGeometryDidChange",
+     "editableElementFocusDidChange:",
+     "engineContentDidChange:",
+     "engineContentNameDidChangeOnMainThread:",
+     "ensureCaretLayerIsFrontmost",
+     "finishImageFetchWithImage:",
+     "finishSelectionDragShowingMenu:",
+     "gestureRecognizer:shouldReceiveTouch:",
+     "handleLongPress:",
+     "handleSelectionPan:",
+     "hasActiveTextInteraction",
+     "hideCaret",
+     "hideSelectionChrome",
+     "hideSelectionMenu",
+     "initWithWebView:documentHostView:menuResponder:",
+     "invalidate",
+     "navigationDidStart",
+     "positionSelectionMenuAnimated:",
+     "presentElementActionMenuWithInfo:",
+     "refreshCaret",
+     "resetCaretBlink",
+     "scheduleCaretRefresh",
+     "selectAllText:",
+     "selectWord:",
+     "showSelectionMenuAfterRefresh"
+    ],
+    "own": 133,
+    "props": [],
+    "protocols": [
+     "UIActionSheetDelegate",
+     "UIGestureRecognizerDelegate"
+    ],
+    "start": 4,
+    "super": "NSObject"
+   },
+   "LIBWAKDocumentHostView": {
+    "ivars": [
+     [
+      "_eventTarget",
+      0
+     ],
+     [
+      "_legacyOverflowSubviews",
+      4
+     ]
+    ],
+    "methods": [
+     "addLegacyOverflowSubview:",
+     "dealloc",
+     "eventTarget",
+     "hitTest:withEvent:",
+     "legacyOverflowSubviewAtPoint:",
+     "removeLegacyOverflowSubview:",
+     "setEventTarget:",
+     "touchesBegan:withEvent:",
+     "touchesCancelled:withEvent:",
+     "touchesEnded:withEvent:",
+     "touchesMoved:withEvent:"
+    ],
+    "own": 8,
+    "props": [
+     "eventTarget"
+    ],
+    "protocols": [],
+    "start": 44,
+    "super": "UIView"
+   },
+   "LIBWebViewHost": {
+    "ivars": [
+     [
+      "_delegate",
+      0
+     ],
+     [
+      "_scrollView",
+      4
+     ],
+     [
+      "_documentHostView",
+      8
+     ],
+     [
+      "_nativeOverflowScrollViews",
+      12
+     ],
+     [
+      "_nativeOverflowScrollViewsPendingInsertion",
+      16
+     ],
+     [
+      "_nativeOverflowScrollViewsPendingDeletion",
+      20
+     ],
+     [
+      "_nativeOverflowScrollViewsInInteraction",
+      24
+     ],
+     [
+      "_pendingNativeOverflowScrollUpdates",
+      28
+     ],
+     [
+      "_nativeOverflowScrollUpdatesInFlight",
+      32
+     ],
+     [
+      "_nativeOverflowScrollUpdateGeneration",
+      36
+     ],
+     [
+      "_textInteractionController",
+      40
+     ],
+     [
+      "_webView",
+      44
+     ],
+     [
+      "_wakWindow",
+      48
+     ],
+     [
+      "_memoryPressureTimer",
+      52
+     ],
+     [
+      "_backendResponsivenessHeartbeatPending",
+      56
+     ],
+     [
+      "_backendResponsivenessHeartbeatEnqueueTime",
+      60
+     ],
+     [
+      "_backendResponsivenessHeartbeatLastScheduledTime",
+      68
+     ],
+     [
+      "_backendResponsivenessHeartbeatGeneration",
+      76
+     ],
+     [
+      "_backendResponsivenessTerminationAttemptCount",
+      80
+     ],
+     [
+      "_acceleratedRootLayer",
+      84
+     ],
+     [
+      "_tapCandidate",
+      88
+     ],
+     [
+      "_tapStartLocation",
+      92
+     ],
+     [
+      "_tapStartViewportLocation",
+      100
+     ],
+     [
+      "_tapStartTimestamp",
+      108
+     ],
+     [
+      "_touchIsDragging",
+      116
+     ],
+     [
+      "_unavailableLabel",
+      120
+     ],
+     [
+      "_currentURL",
+      124
+     ],
+     [
+      "_title",
+      128
+     ],
+     [
+      "_documentVisibleRect",
+      132
+     ],
+     [
+      "_layoutViewportRect",
+      148
+     ],
+     [
+      "_documentSize",
+      164
+     ],
+     [
+      "_pendingDocumentSize",
+      172
+     ],
+     [
+      "_lastViewportSize",
+      180
+     ],
+     [
+      "_lastScrollOffset",
+      188
+     ],
+     [
+      "_keyboardFrameInScreenCoordinates",
+      196
+     ],
+     [
+      "_keyboardVisible",
+      212
+     ],
+     [
+      "_scrollingByUser",
+      213
+     ],
+     [
+      "_zoomingByUser",
+      214
+     ],
+     [
+      "_scrollReturnProbeActive",
+      215
+     ],
+     [
+      "_longFeedProbeActive",
+      216
+     ],
+     [
+      "_documentSizeApplyScheduled",
+      217
+     ],
+     [
+      "_documentGeometryWriteDeferredForZoom",
+      218
+     ],
+     [
+      "_scrollGeometryUpdateScheduled",
+      219
+     ],
+     [
+      "_scrollGeometryEngineFlushPending",
+      220
+     ],
+     [
+      "_scrollGeometryEngineFlushEnqueueTime",
+      224
+     ],
+     [
+      "_scrollGeometryTerminationAttemptCount",
+      232
+     ],
+     [
+      "_scrollTilingModeActive",
+      236
+     ],
+     [
+      "_fastImageScalingModeUpdateInFlight",
+      237
+     ],
+     [
+      "_desiredFastImageScalingMode",
+      238
+     ],
+     [
+      "_viewportObserverSynchronizationDeferred",
+      239
+     ],
+     [
+      "_scrollGeometryEngineFlushGeneration",
+      240
+     ],
+     [
+      "_pendingWebGeometryWrite",
+      244
+     ],
+     [
+      "_pendingScreenGeometryWrite",
+      245
+     ],
+     [
+      "_pendingTileScaleWrite",
+      246
+     ],
+     [
+      "_pendingTilingDirectionWrite",
+      247
+     ],
+     [
+      "_pendingTilingDirection",
+      248
+     ],
+     [
+      "_pendingScrollGeometryInputCount",
+      252
+     ],
+     [
+      "_navigationStateRefreshPending",
+      256
+     ],
+     [
+      "_navigationStateRefreshAgain",
+      257
+     ],
+     [
+      "_navigationStateRefreshGeneration",
+      260
+     ],
+     [
+      "_lastZoomScale",
+      264
+     ],
+     [
+      "_editableElementFocused",
+      268
+     ],
+     [
+      "_secureTextEntry",
+      269
+     ],
+     [
+      "_loading",
+      270
+     ],
+     [
+      "_canGoBack",
+      271
+     ],
+     [
+      "_canGoForward",
+      272
+     ],
+     [
+      "_loadingBundledPage",
+      273
+     ],
+     [
+      "_pageActive",
+      274
+     ],
+     [
+      "_pageDiscardPending",
+      275
+     ],
+     [
+      "_repositoryPageDiscarded",
+      276
+     ],
+     [
+      "_constrainedSubresourcePolicyEnabled",
+      277
+     ],
+     [
+      "_pageActivityDeferredForMemoryPressure",
+      278
+     ],
+     [
+      "_pageActivityDeferredInEngine",
+      279
+     ],
+     [
+      "_pageActivityDeferralGeneration",
+      280
+     ],
+     [
+      "_pageActivityDeferralAcknowledgedGeneration",
+      284
+     ],
+     [
+      "_pageActivityDeferralWatchdogAttemptCount",
+      288
+     ],
+     [
+      "_pageActivityDeferralGraceDeadline",
+      292
+     ],
+     [
+      "_pageActivityDeferralMinimumGraceDeadline",
+      300
+     ],
+     [
+      "_pageActivityGraceUpdateScheduled",
+      308
+     ],
+     [
+      "_mediaPlaybackSuspended",
+      309
+     ],
+     [
+      "_estimatedProgress",
+      312
+     ]
+    ],
+    "methods": [
+     "_webthread_webView:attachRootLayer:",
+     "addInputString:withFlags:",
+     "advanceLongFeedProbeOnMainThread:",
+     "applyDocumentSizeOnMainThread:",
+     "applyNavigationStateOnMainThread:",
+     "applyPendingDocumentSizeOnMainThread:",
+     "applyPendingScrollGeometryOnMainThread:",
+     "applyProgrammaticScrollPoint:animated:",
+     "applyProgrammaticScrollPointOnMainThread:",
+     "applyViewportArgumentsOnMainThread:",
+     "automationInsertText:",
+     "automationScrollToDocumentPoint:animated:",
+     "automationState",
+     "automationTapAtViewportPoint:",
+     "automationViewportElementMatchingSelector:atIndex:",
+     "becomeFirstResponder",
+     "beginPageActivityDeferralGracePeriod:",
+     "canBecomeFirstResponder",
+     "canGoBack",
+     "canGoForward",
+     "canPerformAction:withSender:",
+     "checkPageActivityDeferralApplyWatchdogOnMainThread:",
+     "checkScrollEngineStallWatchdogOnMainThread:",
+     "completeBackendResponsivenessHeartbeatOnMainThread:",
+     "completeFastImageScalingModeUpdateOnMainThread:",
+     "completeNativeOverflowScrollUpdateOnMainThread:",
+     "completePageActivityDeferralOnMainThread:",
+     "completePendingScrollGeometryOnMainThread:",
+     "configureScrollGesturePriority",
+     "contentsPointForWebView:",
+     "copy:",
+     "currentURL",
+     "dealloc",
+     "delegate",
+     "deleteBackward",
+     "deleteFromInput",
+     "deleteFromInputWithFlags:",
+     "didMoveToWindow",
+     "disableFastImageScalingAfterScrollingOnMainThread:",
+     "discardForMemoryPressure",
+     "discardPageForMemoryPressure",
+     "dispatchPendingNativeOverflowScrollUpdateForKey:",
+     "documentVisibleRectConsideringKeyboard",
+     "documentVisibleRectForWebView:",
+     "enqueueKeyEventType:text:timeStamp:",
+     "enqueueMouseEventType:timeStamp:location:",
+     "estimatedProgress",
+     "finishLongFeedProbeStepOnMainThread:",
+     "finishNativeOverflowScrollViewInteraction:",
+     "finishScrollingInteraction",
+     "goBackWithError:",
+     "goForwardWithError:",
+     "handleKeyAppCommandForCurrentEvent",
+     "handleKeyTextCommandForCurrentEvent",
+     "hasText",
+     "hostViewportRectConsideringKeyboard",
+     "initWithFrame:",
+     "insertText:",
+     "installLongFeedProbeObserverOnMainThread:",
+     "installUnavailableLabel",
+     "isEngineAvailable",
+     "isNativeOverflowScrollView:",
+     "isRepositoryWebKitAvailable",
+     "isSecureTextEntry",
+     "keyboardWillHide:",
+     "keyboardWillShow:",
+     "layoutSubviews",
+     "layoutViewportRectForVisibleRect:",
+     "loadBrowserSchemeRedirectOnMainThread:",
+     "loadBundledPageMarkup:displayURLString:originURLString:source:error:",
+     "loadBundledPageResource:displayURLString:originURLString:smokeTest:error:",
+     "loadBundledSmokeTestWithError:",
+     "loadBundledStartPageWithError:",
+     "loadStartPageHTMLString:error:",
+     "loadURL:error:",
+     "logLongFeedProbeStateOnMainThread:",
+     "logPageMediaStateOnMainThread:",
+     "logScrollReturnProbeStateOnMainThread:",
+     "memoryPressureTimerFired:",
+     "nativeView",
+     "notifyDownloadRequestedOnMainThread:",
+     "notifyLoadFailedOnMainThread:",
+     "notifyLoadFinishedOnMainThread:",
+     "notifyLoadStartedOnMainThread:",
+     "notifyTitleChangedOnMainThread:",
+     "openLinkInNewTab:",
+     "progressEstimateChanged:",
+     "progressStarted:",
+     "refreshNavigationStateOnMainThread:",
+     "releaseMemoryAfterDiscardingPage",
+     "reloadWithError:",
+     "removeAllNativeOverflowScrollViews",
+     "replaceAcceleratedRootLayer:",
+     "resetDocumentGeometryOnMainThread:",
+     "resetZoomConfigurationOnMainThread",
+     "resignFirstResponder",
+     "restoreNormalTilingAfterScrollingOnMainThread:",
+     "resumePageActivityAfterScrollingOnMainThread:",
+     "returnScrollProbeToTopOnMainThread:",
+     "schedulePendingScrollGeometryUpdate",
+     "scrollViewDidEndDecelerating:",
+     "scrollViewDidEndDragging:willDecelerate:",
+     "scrollViewDidEndScrollingAnimation:",
+     "scrollViewDidEndZooming:withView:atScale:",
+     "scrollViewDidScroll:",
+     "scrollViewDidZoom:",
+     "scrollViewWillBeginDecelerating:",
+     "scrollViewWillBeginDragging:",
+     "scrollViewWillBeginZooming:withView:",
+     "select:",
+     "selectAll:",
+     "setActive:",
+     "setDelegate:",
+     "setDocumentHostViewOrigin",
+     "setEstimatedProgressOnMainThread:",
+     "setFastImageScalingMode:",
+     "setKeyboardInputStateOnMainThread:",
+     "setPageActive:",
+     "setPageActivityDeferredForMemoryPressure:",
+     "startLongFeedProbeOnMainThread:",
+     "startScrollReturnProbeOnMainThread:",
+     "synchronizeNativeOverflowScrollView:userScroll:",
+     "synchronizeScrollGeometryForUserScroll:",
+     "title",
+     "touchesBegan:withEvent:",
+     "touchesCancelled:withEvent:",
+     "touchesEnded:withEvent:",
+     "touchesMoved:withEvent:",
+     "unavailableReason",
+     "updateBackendResponsivenessHeartbeatOnMainThread",
+     "updateDocumentHostGeometryForSize:",
+     "updateMemoryPressureTimer",
+     "updatePageActivityDeferralAfterDelayOnMainThread:",
+     "updatePageActivityDeferralForMemoryPressure",
+     "viewForZoomingInScrollView:",
+     "webThreadWebView:resource:willSendRequest:redirectResponse:fromDataSource:",
+     "webThreadWebViewDidLayout:byScrolling:",
+     "webView:addMessageToConsole:withSource:",
+     "webView:decidePolicyForMIMEType:request:frame:decisionListener:",
+     "webView:decidePolicyForNavigationAction:request:frame:decisionListener:",
+     "webView:didChangeLocationWithinPageForFrame:",
+     "webView:didCommitLoadForFrame:",
+     "webView:didCreateOrUpdateScrollingLayer:withContentsLayer:scrollSize:forNode:allowHorizontalScrollbar:allowVerticalScrollbar:",
+     "webView:didFailLoadWithError:forFrame:",
+     "webView:didFailProvisionalLoadWithError:forFrame:",
+     "webView:didFinishLoadForFrame:",
+     "webView:didFirstLayoutInFrame:",
+     "webView:didReceiveTitle:forFrame:",
+     "webView:didReceiveViewportArguments:",
+     "webView:didStartProvisionalLoadForFrame:",
+     "webView:elementDidBlurNode:",
+     "webView:elementDidFocusNode:",
+     "webView:shouldScrollToPoint:forFrame:",
+     "webView:willRemoveScrollingLayer:withContentsLayer:forNode:",
+     "webViewDidCommitCompositingLayerChanges:"
+    ],
+    "own": 316,
+    "props": [
+     "autocapitalizationType",
+     "autocorrectionType",
+     "canGoBack",
+     "canGoForward",
+     "currentURL",
+     "delegate",
+     "enablesReturnKeyAutomatically",
+     "engineAvailable",
+     "estimatedProgress",
+     "keyboardAppearance",
+     "keyboardType",
+     "nativeView",
+     "repositoryWebKitAvailable",
+     "returnKeyType",
+     "secureTextEntry",
+     "title",
+     "unavailableReason"
+    ],
+    "protocols": [
+     "LWKPage",
+     "LWKPageAutomation",
+     "UIKeyInput",
+     "UIScrollViewDelegate"
+    ],
+    "start": 44,
+    "super": "UIView"
+   },
+   "LWKAppDelegate": {
+    "ivars": [
+     [
+      "_window",
+      0
+     ]
+    ],
+    "methods": [
+     "application:didFinishLaunchingWithOptions:",
+     "application:handleOpenURL:",
+     "application:openURL:sourceApplication:annotation:",
+     "applicationDidEnterBackground:",
+     "applicationWillTerminate:",
+     "dealloc",
+     "handleExternalURL:",
+     "setWindow:",
+     "window"
+    ],
+    "own": 4,
+    "props": [
+     "window"
+    ],
+    "protocols": [
+     "UIApplicationDelegate"
+    ],
+    "start": 4,
+    "super": "NSObject"
+   },
+   "LWKBrowserDataStore": {
+    "ivars": [
+     [
+      "_path",
+      0
+     ],
+     [
+      "_previewDirectory",
+      4
+     ],
+     [
+      "_bookmarks",
+      8
+     ],
+     [
+      "_history",
+      12
+     ]
+    ],
+    "methods": [
+     "addBookmarkForURL:title:",
+     "addBookmarkForURL:title:previewData:",
+     "bookmarks",
+     "clearHistory",
+     "dealloc",
+     "hasBookmarkForURL:",
+     "history",
+     "indexOfBookmarkForURLString:",
+     "init",
+     "load",
+     "newPreviewFilename",
+     "previewDataForBookmarkEntry:",
+     "previewPathForFilename:",
+     "recordVisitToURL:title:",
+     "removeBookmarkAtIndex:",
+     "save",
+     "sharedStore",
+     "updateBookmarkForURL:title:previewData:",
+     "upsertBookmarkForURL:title:previewData:createIfMissing:"
+    ],
+    "own": 16,
+    "props": [
+     "bookmarks",
+     "history"
+    ],
+    "protocols": [],
+    "start": 4,
+    "super": "NSObject"
+   },
+   "LWKConstrainedSitePolicy": {
+    "ivars": [],
+    "methods": [
+     "shouldBlockSubresourceURL:mainDocumentURL:constrainedDevice:"
+    ],
+    "own": 0,
+    "props": [],
+    "protocols": [],
+    "start": 4,
+    "super": "NSObject"
+   },
+   "LWKDeviceProfile": {
+    "ivars": [],
+    "methods": [
+     "availableProfiles",
+     "configureEnvironmentFromDefaults",
+     "effectiveMemoryBytes",
+     "isConstrainedDevice",
+     "savedProfile",
+     "setSavedProfile:"
+    ],
+    "own": 0,
+    "props": [],
+    "protocols": [],
+    "start": 4,
+    "super": "NSObject"
+   },
+   "LWKDownloadItem": {
+    "ivars": [
+     [
+      "_identifier",
+      0
+     ],
+     [
+      "_URL",
+      4
+     ],
+     [
+      "_filename",
+      8
+     ],
+     [
+      "_destinationPath",
+      12
+     ],
+     [
+      "_temporaryPath",
+      16
+     ],
+     [
+      "_errorDescription",
+      20
+     ],
+     [
+      "_receivedBytes",
+      24
+     ],
+     [
+      "_expectedBytes",
+      32
+     ],
+     [
+      "_state",
+      40
+     ],
+     [
+      "_connection",
+      44
+     ],
+     [
+      "_fileHandle",
+      48
+     ]
+    ],
+    "methods": [
+     "URL",
+     "connection",
+     "dealloc",
+     "destinationPath",
+     "dictionaryRepresentation",
+     "errorDescription",
+     "expectedBytes",
+     "fileHandle",
+     "filename",
+     "identifier",
+     "initWithDictionary:",
+     "progress",
+     "receivedBytes",
+     "setConnection:",
+     "setDestinationPath:",
+     "setErrorDescription:",
+     "setExpectedBytes:",
+     "setFileHandle:",
+     "setFilename:",
+     "setIdentifier:",
+     "setReceivedBytes:",
+     "setState:",
+     "setTemporaryPath:",
+     "setURL:",
+     "state",
+     "stateDescription",
+     "temporaryPath"
+    ],
+    "own": 52,
+    "props": [
+     "URL",
+     "connection",
+     "destinationPath",
+     "errorDescription",
+     "expectedBytes",
+     "fileHandle",
+     "filename",
+     "identifier",
+     "progress",
+     "receivedBytes",
+     "state",
+     "stateDescription",
+     "temporaryPath"
+    ],
+    "protocols": [],
+    "start": 4,
+    "super": "NSObject"
+   },
+   "LWKDownloadManager": {
+    "ivars": [
+     [
+      "_downloadDirectory",
+      0
+     ],
+     [
+      "_metadataPath",
+      4
+     ],
+     [
+      "_downloads",
+      8
+     ],
+     [
+      "_lastProgressNotificationTime",
+      12
+     ]
+    ],
+    "methods": [
+     "beginDownload:",
+     "cancelDownload:",
+     "clearFinishedDownloads",
+     "closeTemporaryFileForDownload:removeFile:",
+     "connection:didFailWithError:",
+     "connection:didReceiveData:",
+     "connection:didReceiveResponse:",
+     "connectionDidFinishLoading:",
+     "dealloc",
+     "downloadForConnection:",
+     "downloads",
+     "filenameFromContentDispositionQueryParameter:",
+     "init",
+     "load",
+     "notifyProgressIfNeeded",
+     "removeDownload:",
+     "retryDownload:",
+     "safeFilename:forURL:",
+     "saveAndNotify",
+     "sharedManager",
+     "startDownloadFromURL:suggestedFilename:",
+     "uniqueDestinationPathForFilename:"
+    ],
+    "own": 20,
+    "props": [
+     "downloads"
+    ],
+    "protocols": [],
+    "start": 4,
+    "super": "NSObject"
+   },
+   "LWKProgressView": {
+    "ivars": [
+     [
+      "_progressImageView",
+      0
+     ],
+     [
+      "_backgroundImageView",
+      4
+     ],
+     [
+      "_progress",
+      8
+     ],
+     [
+      "_editing",
+      12
+     ]
+    ],
+    "methods": [
+     "dealloc",
+     "initWithFrame:",
+     "isEditing",
+     "layoutSubviews",
+     "progress",
+     "setEditing:",
+     "setProgress:",
+     "updateImageViewGeometry:forProgress:"
+    ],
+    "own": 13,
+    "props": [
+     "editing",
+     "progress"
+    ],
+    "protocols": [],
+    "start": 44,
+    "super": "UIView"
+   },
+   "LWKStartPageBuilder": {
+    "ivars": [],
+    "methods": [
+     "HTMLString"
+    ],
+    "own": 0,
+    "props": [],
+    "protocols": [],
+    "start": 4,
+    "super": "NSObject"
+   },
+   "LWKURLResolver": {
+    "ivars": [],
+    "methods": [
+     "HTTPURLFromExternalOpenURL:",
+     "URLFromUserInput:",
+     "defaultSearchURLTemplate",
+     "isValidSearchURLTemplate:",
+     "resetSearchURLTemplate",
+     "searchURLForQuery:",
+     "searchURLTemplate",
+     "setSearchURLTemplate:"
+    ],
+    "own": 0,
+    "props": [],
+    "protocols": [],
+    "start": 4,
+    "super": "NSObject"
+   },
+   "LWKWebKitLegacyEngine": {
+    "ivars": [],
+    "methods": [
+     "newPage",
+     "releaseMemoryAfterDiscardingPages"
+    ],
+    "own": 0,
+    "props": [],
+    "protocols": [
+     "LWKEngine"
+    ],
+    "start": 4,
+    "super": "NSObject"
+   },
+   "LibraryViewController": {
+    "ivars": [
+     [
+      "_browserViewController",
+      0
+     ],
+     [
+      "_modeControl",
+      4
+     ],
+     [
+      "_tableView",
+      8
+     ],
+     [
+      "_toolbar",
+      12
+     ],
+     [
+      "_bookmarkItem",
+      16
+     ],
+     [
+      "_clearItem",
+      20
+     ],
+     [
+      "_pendingMode",
+      24
+     ]
+    ],
+    "methods": [
+     "addBookmark:",
+     "browserViewController",
+     "cancelDownloadAccessoryTapped:",
+     "clearHistory:",
+     "close:",
+     "dealloc",
+     "downloadAccessoryButtonWithGlyph:tag:action:",
+     "downloadsChanged:",
+     "init",
+     "loadView",
+     "modeChanged:",
+     "newModeControl",
+     "retryDownloadAccessoryTapped:",
+     "selectDownloadsMode",
+     "setBrowserViewController:",
+     "tableView:canEditRowAtIndexPath:",
+     "tableView:cellForRowAtIndexPath:",
+     "tableView:commitEditingStyle:forRowAtIndexPath:",
+     "tableView:didSelectRowAtIndexPath:",
+     "tableView:numberOfRowsInSection:",
+     "updateToolbar",
+     "viewDidLayoutSubviews",
+     "viewDidUnload",
+     "viewWillAppear:",
+     "visibleEntries"
+    ],
+    "own": 28,
+    "props": [
+     "browserViewController"
+    ],
+    "protocols": [
+     "UITableViewDataSource",
+     "UITableViewDelegate"
+    ],
+    "start": 132,
+    "super": "UIViewController"
+   },
+   "SettingsViewController": {
+    "ivars": [
+     [
+      "_browserViewController",
+      0
+     ],
+     [
+      "_scrollView",
+      4
+     ],
+     [
+      "_defaultURLLabel",
+      8
+     ],
+     [
+      "_useCurrentPageButton",
+      12
+     ],
+     [
+      "_searchTemplateField",
+      16
+     ],
+     [
+      "_searchTemplateStatusLabel",
+      20
+     ],
+     [
+      "_deviceProfileControl",
+      24
+     ],
+     [
+      "_diagnosticsValueLabel",
+      28
+     ],
+     [
+      "_diagnosticSwitches",
+      32
+     ]
+    ],
+    "methods": [
+     "browserViewController",
+     "dealloc",
+     "defaultNewTabURLString",
+     "deviceProfileChanged:",
+     "diagnosticSwitchChanged:",
+     "init",
+     "loadView",
+     "resetDefaultNewTabURLString",
+     "resetDefaultURL:",
+     "resetSearchTemplate:",
+     "saveSearchTemplate:",
+     "setBrowserViewController:",
+     "setDefaultNewTabURLString:",
+     "textFieldShouldReturn:",
+     "updateControls",
+     "useCurrentPage:",
+     "viewDidUnload",
+     "viewWillAppear:"
+    ],
+    "own": 36,
+    "props": [
+     "browserViewController"
+    ],
+    "protocols": [
+     "UITextFieldDelegate"
+    ],
+    "start": 132,
+    "super": "UIViewController"
+   },
+   "TabListViewController": {
+    "ivars": [
+     [
+      "_browserViewController",
+      0
+     ]
+    ],
+    "methods": [
+     "browserViewController",
+     "init",
+     "numberOfSectionsInTableView:",
+     "setBrowserViewController:",
+     "tableView:canEditRowAtIndexPath:",
+     "tableView:cellForRowAtIndexPath:",
+     "tableView:commitEditingStyle:forRowAtIndexPath:",
+     "tableView:didSelectRowAtIndexPath:",
+     "tableView:numberOfRowsInSection:",
+     "tableView:titleForHeaderInSection:",
+     "viewWillAppear:"
+    ],
+    "own": 4,
+    "props": [
+     "browserViewController"
+    ],
+    "protocols": [],
+    "start": 144,
+    "super": "UITableViewController"
+   }
+  },
+  "protocols": {
+   "LWKEngine": {
+    "methods": [
+     "newPage",
+     "releaseMemoryAfterDiscardingPages"
+    ],
+    "optional": [],
+    "props": []
+   },
+   "LWKPage": {
+    "methods": [
+     "canGoBack",
+     "canGoForward",
+     "currentURL",
+     "delegate",
+     "discardForMemoryPressure",
+     "estimatedProgress",
+     "goBackWithError:",
+     "goForwardWithError:",
+     "isEngineAvailable",
+     "loadBundledSmokeTestWithError:",
+     "loadBundledStartPageWithError:",
+     "loadStartPageHTMLString:error:",
+     "loadURL:error:",
+     "nativeView",
+     "reloadWithError:",
+     "setActive:",
+     "setDelegate:",
+     "title",
+     "unavailableReason"
+    ],
+    "optional": [],
+    "props": [
+     "canGoBack",
+     "canGoForward",
+     "currentURL",
+     "delegate",
+     "engineAvailable",
+     "estimatedProgress",
+     "nativeView",
+     "title",
+     "unavailableReason"
+    ]
+   },
+   "LWKPageAutomation": {
+    "methods": [
+     "automationInsertText:",
+     "automationScrollToDocumentPoint:animated:",
+     "automationState",
+     "automationTapAtViewportPoint:",
+     "automationViewportElementMatchingSelector:atIndex:"
+    ],
+    "optional": [],
+    "props": []
+   },
+   "LWKPageDelegate": {
+    "methods": [],
+    "optional": [
+     "page:didChangeTitle:",
+     "page:didFailLoadingURL:error:",
+     "page:didFinishLoadingURL:",
+     "page:didRequestDownloadURL:suggestedFilename:",
+     "page:didRequestNewTabForURL:",
+     "page:didStartLoadingURL:",
+     "page:didUpdateEstimatedProgress:",
+     "page:discardInactivePagesForNavigationAtResidentBytes:",
+     "pageDidChangeNavigationState:"
+    ],
+    "props": []
+   }
+  }
+ }
+}

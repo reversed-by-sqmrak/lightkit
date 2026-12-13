@@ -1,0 +1,111 @@
+# parallel incremental build of lightkit, see tools/meow
+# the app is built from app/, the webkit port is prebuilt and imported by scripts/import_engine.sh.
+# the ipa is the only artifact; there is no deb.
+
+default = ["ipa"]
+
+[vars]
+TC = "${LIGHTKIT_TC:-${MEOW_TC}}"
+# the armv7 link needs the 6.1 sdk that still ships the armv7 framework stubs
+SDK_V7 = "${LIGHTKIT_SDK_V7:-${root}/../../tools/sdks-armv7}"
+# the arm64 link uses the current 16.5 sdk
+SDK_V64 = "${LIGHTKIT_SDK_V64:-${root}/../../tools/sdks/iPhoneOS16.5.sdk}"
+# the extracted app bundle of the reference ipa, Frameworks/ next to the plist lives here
+ENGINE = "${LIGHTKIT_ENGINE:-build/engine}"
+# the reference ipa the engine is imported from. without it the bootstrap step still runs when
+# build/engine is incomplete and fails with the import script's message
+IPA = "${LIGHTKIT_REFERENCE_IPA:-}"
+# CFBundleShortVersionString of packaging/Info.plist, checked by the version step
+VERSION = "${LIGHTKIT_VERSION:-0.1}"
+
+[slice.armv7]
+cc = "${TC}/clang"
+flags = ["-target", "armv7-apple-ios4.3", "-B", "${TC}", "-isysroot", "${SDK_V7}"]
+
+[slice.arm64]
+cc = "${TC}/clang"
+flags = ["-target", "arm64-apple-ios7.0", "-B", "${TC}", "-isysroot", "${SDK_V64}"]
+
+# the prebuilt port is read as a prefix: the app compiles against vendor/LegacyIOSWebKit/Headers
+# and links the frameworks from ${ENGINE}/Frameworks. importing copies 238 MiB, so this is a
+# bootstrap step: it runs only while one of the seven mach-o files is missing and never reruns
+# on its own. delete build/engine to import from another reference ipa
+[step.engine]
+run = [["bash", "scripts/import_engine.sh"]]
+outputs = ["${ENGINE}/Frameworks/WebKitLegacy.framework/WebKitLegacy",
+           "${ENGINE}/Frameworks/WebCore.framework/WebCore",
+           "${ENGINE}/Frameworks/JavaScriptCore.framework/JavaScriptCore",
+           "${ENGINE}/Frameworks/libLegacyIOSRuntime.dylib",
+           "${ENGINE}/Frameworks/libPAL.dylib",
+           "${ENGINE}/Frameworks/libWTF.dylib",
+           "${ENGINE}/Frameworks/libbmalloc.dylib"]
+bootstrap = true
+env = { LIGHTKIT_REFERENCE_IPA = "${IPA}", LIGHTKIT_ENGINE = "${ENGINE}", LIGHTKIT_TC = "${TC}" }
+
+# manual reference counting, like the reference binary. both slices link the same engine build,
+# its install names already point at @executable_path/Frameworks
+[target.app]
+slices = ["armv7", "arm64"]
+output = "build/${slice}/LightKit"
+needs = ["engine"]
+cflags = ["-O2", "-g", "-fno-objc-arc", "-fblocks", "-Wall", "-Wextra",
+          "-Iapp", "-Ivendor/LegacyIOSWebKit/Headers"]
+ldflags = ["-F", "${ENGINE}/Frameworks",
+           "-framework", "WebKitLegacy", "-framework", "WebCore",
+           "-framework", "UIKit", "-framework", "Foundation",
+           "-framework", "QuartzCore", "-framework", "CoreGraphics"]
+# `**` matches the flat app/*.m files too, the pattern covers both layouts
+[[target.app.src]]
+files = ["app/**/*.m"]
+
+# sign after lipo: ldid runs once on the universal binary and every slice gets the entitlement
+[fat.app-fat]
+from = "app"
+lipo = "${TC}/lipo"
+output = "build/fat/LightKit"
+entitlements = "packaging/entitlements.plist"
+
+# the flat resources ios looks up by name in the bundle root. the step wipes the stage first,
+# so a removed resource cannot survive a rebuild. the stage is a directory, so a stamp tracks it
+[step.stage]
+run = [["bash", "scripts/stage_bundle.sh"]]
+inputs = ["resources/**/*", "packaging/Info.plist"]
+stamp = "build/stamps/stage"
+
+# the plist version is the single source of the ipa name
+[step.version]
+run = [["${MEOW}", "check-version", "--expect", "${VERSION}",
+        "--plist", "packaging/Info.plist", "CFBundleShortVersionString"]]
+stamp = "build/stamps/version"
+
+# release checks on the finished binary: both cpu slices, the deployment target of each, the
+# signature and the dylibs it may load. the engine frameworks come from @executable_path
+[verify.check-app]
+file = "build/fat/LightKit"
+slices = ["armv7", "arm64"]
+min_ios = "4.3"
+signed = true
+allow_dylibs = ["@executable_path/", "/usr/lib/", "/System/Library/Frameworks/"]
+require_symbols = ["_main"]
+
+# the payload: binary, plist, the staged resources and the prebuilt engine. tree keeps the mode
+# of the source file, so the dylibs and framework binaries stay 755
+[ipa.ipa]
+output = "build/ios/LightKit-v${VERSION}.ipa"
+prefix = "Payload/LightKit.app"
+needs = ["version", "stage", "check-app"]
+[[ipa.ipa.file]]
+from = "build/fat/LightKit"
+to = "LightKit"
+mode = "755"
+[[ipa.ipa.file]]
+from = "packaging/Info.plist"
+to = "Info.plist"
+# Info.plist is carried by the file entry above, the stage copy is dropped to avoid packing it twice
+[[ipa.ipa.tree]]
+from = "build/stage/LightKit.app"
+to = ""
+exclude = ["Info.plist"]
+[[ipa.ipa.tree]]
+from = "${ENGINE}/Frameworks"
+to = "Frameworks"

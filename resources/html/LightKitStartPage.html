@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="lightkit-start-page" content="1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<title>LightKit</title>
+<style>
+html {
+    background: #edf1f4;
+    color: #1d2933;
+    font: 15px/1.35 -apple-system, Helvetica, Arial, sans-serif;
+}
+body {
+    margin: 0 auto;
+    max-width: 600px;
+    padding: 24px 14px 32px;
+}
+h1 {
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin: 0 0 18px;
+}
+h2 {
+    color: #394650;
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+.favorites {
+    margin: 0 -5px;
+    overflow: hidden;
+}
+.favorite {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    float: left;
+    padding: 5px;
+    width: 50%;
+}
+.favorite a {
+    color: #1d2933;
+    display: block;
+    text-decoration: none;
+}
+.preview {
+    background: #d8dee3;
+    border: 1px solid #b2bdc5;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+    display: block;
+    height: 78px;
+    overflow: hidden;
+    position: relative;
+}
+.preview img {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+.preview-placeholder {
+    color: #67747e;
+    display: block;
+    font-size: 12px;
+    left: 7px;
+    overflow: hidden;
+    position: absolute;
+    right: 7px;
+    text-align: center;
+    text-overflow: ellipsis;
+    top: 30px;
+    white-space: nowrap;
+}
+.favorite-title {
+    display: block;
+    font-size: 13px;
+    height: 35px;
+    line-height: 17px;
+    overflow: hidden;
+    padding: 5px 2px 0;
+}
+.empty {
+    color: #67747e;
+    margin: 8px 5px;
+}
+@media (min-width: 480px) {
+    .preview { height: 142px; }
+}
+</style>
+</head>
+<body>
+<h1>LightKit</h1>
+<h2>Favorites</h2>
+<div class="favorites"><!-- LIGHTKIT_FAVORITES --></div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+// WebCoreResourceHandleWithCredentialStorageAsOperationQueueDelegate, generated from the LegacyIOSWebKit dylib metadata
+#ifndef LEGACY_IOS_WEBCORERESOURCEHANDLEWITHCREDENTIALSTORAGEASOPERATIONQUEUEDELEGATE_H
+#define LEGACY_IOS_WEBCORERESOURCEHANDLEWITHCREDENTIALSTORAGEASOPERATIONQUEUEDELEGATE_H
+
+#import "LegacyIOSWebKitTypes.h"
+#import "WebCoreResourceHandleAsOperationQueueDelegate.h"
+
+@interface WebCoreResourceHandleWithCredentialStorageAsOperationQueueDelegate : WebCoreResourceHandleAsOperationQueueDelegate
+
+- (BOOL)connectionShouldUseCredentialStorage:(id)arg1;
+@end
+
+#endif
